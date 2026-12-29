@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>품질경영 7원칙 자가진단</title>
+<style>
+/* ── 토큰 ───────────────────────────────────────────── */
+/* 색·폰트는 사내 「블루 교육」 PPT 템플릿 토큰을 그대로 따른다.
+   네이비 0F1B3C · 딥네이비 1B2A55 · 블루 2954E5 · 카드 F5F7FC · 테두리 E3E7F2 */
+:root{
+  color-scheme: light;
+  --page:#edf1f9; --surface:#ffffff; --surface-2:#f5f7fc; --surface-3:#e8edf8;
+  --ink:#171a2b; --ink-2:#434a61; --muted:#6b7288;
+  --grid:#e3e7f2; --axis:#c9d1e6; --border:#e3e7f2;
+  --nav:#0f1b3c; --on-nav:#c7cfea; --on-nav-dim:rgba(199,207,234,.55);
+  --series:#2954e5; --series-soft:#8fa6f2; --series-wash:rgba(41,84,229,.12);
+  --series-deep:#1e3fae;
+  --target:#6b7288;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  /* 1~5 단계 순서 램프 (단일 색상 명도 단계) — 라이트 표면 기준 검증 통과 */
+  --ord-1:#8fa6f2; --ord-2:#5d7dec; --ord-3:#2954e5; --ord-4:#1e3fae; --ord-5:#152c79;
+  --shadow:0 1px 2px rgba(23,26,43,.05), 0 8px 24px rgba(23,26,43,.06);
+  --r:12px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+}
+/* 다크는 템플릿의 네이비 표지 색을 표면으로 쓴다 (별도 검증한 단계값) */
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --page:#0a1228; --surface:#0f1b3c; --surface-2:#17264f; --surface-3:#22335f;
+    --ink:#ffffff; --ink-2:#c7cfea; --muted:#8e9ac2;
+    --grid:#24356b; --axis:#3a4e86; --border:rgba(199,207,234,.16);
+    --nav:#070d1e; --on-nav:#c7cfea; --on-nav-dim:rgba(199,207,234,.55);
+    --series:#6d8df5; --series-soft:#4468ea; --series-wash:rgba(109,141,245,.18);
+    --series-deep:#c3d0fa;
+    --target:#c7cfea;
+    --ord-1:#c3d0fa; --ord-2:#9aaff6; --ord-3:#6d8df5; --ord-4:#4468ea; --ord-5:#2a4cb8;
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0a1228; --surface:#0f1b3c; --surface-2:#17264f; --surface-3:#22335f;
+  --ink:#ffffff; --ink-2:#c7cfea; --muted:#8e9ac2;
+  --grid:#24356b; --axis:#3a4e86; --border:rgba(199,207,234,.16);
+  --nav:#070d1e; --on-nav:#c7cfea; --on-nav-dim:rgba(199,207,234,.55);
+  --series:#6d8df5; --series-soft:#4468ea; --series-wash:rgba(109,141,245,.18);
+  --series-deep:#c3d0fa;
+  --target:#c7cfea;
+  --ord-1:#c3d0fa; --ord-2:#9aaff6; --ord-3:#6d8df5; --ord-4:#4468ea; --ord-5:#2a4cb8;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--page); color:var(--ink); font-family:var(--font);
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0; font-weight:700; letter-spacing:-.01em}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+input,select{font-family:inherit; font-size:inherit; color:inherit}
+
+/* ── 레이아웃 ───────────────────────────────────────── */
+.wrap{max-width:1420px; margin:0 auto; padding:20px 16px 64px}
+
+.topbar{
+  display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap;
+  padding:18px 20px; margin-bottom:16px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r); box-shadow:var(--shadow);
+}
+.brand{flex:1 1 320px; min-width:260px}
+.brand .eyebrow{font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--series)}
+.brand .sub{font-size:13.5px; color:var(--ink-2); margin-top:5px}
+
+/* ── 헤더는 템플릿 표지와 같은 네이비 밴드.
+      사내 로고가 흰색·투명배경뿐이라 어두운 바탕에서만 보인다 ── */
+.topbar{background:var(--nav); border-color:var(--nav)}
+.logorow{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+.logorow img{height:21px; width:auto; display:block}
+.topbar .brand .eyebrow{color:#8fa6f2; padding-left:12px; border-left:1px solid rgba(255,255,255,.22)}
+.topbar .brand input.titlefield{color:#fff}
+.topbar .brand input.titlefield:hover{border-bottom-color:rgba(255,255,255,.28)}
+.topbar .brand input.titlefield:focus{border-bottom-color:#8fa6f2}
+.topbar .brand .sub{color:var(--on-nav)}
+.topbar .brand .sub .nameinput{color:var(--on-nav)}
+.topbar .brand .sub .nameinput::placeholder{color:var(--on-nav-dim)}
+.topbar .brand .sub .nameinput:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18)}
+.topbar .brand .sub .nameinput:focus{background:rgba(255,255,255,.10); border-color:#8fa6f2}
+.topbar .btn{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18); color:#e6ebfa}
+.topbar .btn:hover{background:rgba(255,255,255,.20); color:#fff}
+.topbar .btn.primary{background:var(--series); border-color:var(--series); color:#fff}
+.topbar .btn.primary:hover{background:#4468ea; border-color:#4468ea}
+.topbar .btn.danger:hover{background:rgba(208,59,59,.28); border-color:#d03b3b; color:#fff}
+.brand input.titlefield{
+  width:100%; font-size:23px; font-weight:700; letter-spacing:-.01em;
+  background:transparent; border:0; border-bottom:1.5px dashed transparent;
+  padding:1px 0; margin-top:3px; color:var(--ink);
+}
+.brand input.titlefield:hover{border-bottom-color:var(--grid)}
+.brand input.titlefield:focus{outline:0; border-bottom-color:var(--series)}
+
+.toolbar{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
+.btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 12px; border-radius:8px; border:1px solid var(--border);
+  background:var(--surface); color:var(--ink-2); font-size:13px; font-weight:600;
+  transition:background .12s, color .12s, border-color .12s;
+}
+.btn:hover{background:var(--surface-2); color:var(--ink)}
+.btn.primary{background:var(--series); border-color:var(--series); color:#fff}
+.btn.primary:hover{background:var(--series-deep); border-color:var(--series-deep); color:#fff}
+.btn.danger:hover{color:var(--critical); border-color:var(--critical)}
+
+/* 모드 탭 */
+.modebar{
+  display:flex; gap:4px; padding:4px; margin-bottom:16px;
+  background:var(--surface-2); border:1px solid var(--border); border-radius:11px;
+  overflow-x:auto;
+}
+.modebar button{
+  flex:1 1 0; min-width:190px; text-align:left;
+  padding:10px 14px; border:0; border-radius:8px; background:transparent;
+  color:var(--ink-2); transition:background .12s, color .12s;
+}
+.modebar button strong{display:block; font-size:14px; font-weight:700}
+.modebar button span{display:block; font-size:12px; color:var(--muted); margin-top:1px}
+.modebar button:hover{background:var(--surface-3)}
+.modebar button[aria-selected="true"]{background:var(--surface); box-shadow:var(--shadow); color:var(--ink)}
+.modebar button[aria-selected="true"] strong{color:var(--series)}
+
+.cols{display:grid; grid-template-columns:minmax(400px,1fr) minmax(500px,1.05fr); gap:16px; align-items:start}
+@media (max-width:1080px){ .cols{grid-template-columns:1fr} }
+
+.card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r); box-shadow:var(--shadow); padding:18px 20px; margin-bottom:16px;
+}
+.card > header{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.card > header h2{font-size:15.5px}
+.card > header .hint{font-size:12.5px; color:var(--muted)}
+.card > header .spacer{flex:1}
+
+/* ── 입력: 합의 모드 ────────────────────────────────── */
+.plist{display:flex; flex-direction:column; gap:2px}
+.prow{
+  display:grid; grid-template-columns:26px 1fr 148px 58px; gap:12px; align-items:center;
+  padding:10px; border-radius:10px; cursor:pointer;
+  border:1px solid transparent; transition:background .12s, border-color .12s;
+}
+.prow:hover{background:var(--surface-2)}
+.prow.on{background:var(--surface-2); border-color:var(--border)}
+.prow .no{
+  width:26px; height:26px; border-radius:7px; display:grid; place-items:center;
+  background:var(--surface-3); color:var(--ink-2); font-size:12px; font-weight:700;
+}
+.prow.on .no{background:var(--series); color:#fff}
+.prow .nm{min-width:0}
+.prow .nm b{display:block; font-size:14.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.prow .nm small{display:block; font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.prow .val{text-align:right; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--series)}
+.prow .val em{font-style:normal; font-size:11px; color:var(--muted); font-weight:600; display:block; margin-top:-4px}
+
+input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:24px; background:transparent; margin:0 }
+input[type=range]:focus{outline:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:3px; background:var(--surface-3)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:18px; height:18px; border-radius:50%;
+  background:var(--series); border:2.5px solid var(--surface); margin-top:-6px;
+  box-shadow:0 1px 3px rgba(11,11,11,.25);
+}
+input[type=range]::-moz-range-track{height:6px; border-radius:3px; background:var(--surface-3)}
+input[type=range]::-moz-range-thumb{
+  width:18px; height:18px; border-radius:50%; background:var(--series);
+  border:2.5px solid var(--surface); box-shadow:0 1px 3px rgba(11,11,11,.25);
+}
+
+/* ── 입력: 거수 집계 ───────────────────────────────── */
+.tally{width:100%; border-collapse:separate; border-spacing:0 3px; font-size:13px}
+.tally th{font-size:11.5px; font-weight:600; color:var(--muted); text-align:center; padding:0 0 4px}
+.tally th.l{text-align:left; padding-left:10px}
+.tally td{padding:0}
+.tally tr.r{background:var(--surface-2)}
+.tally td.nm{padding:6px 10px; border-radius:9px 0 0 9px; font-weight:600; white-space:nowrap}
+.tally td.nm span{display:block; font-size:11px; color:var(--muted); font-weight:500}
+.tally td.last{border-radius:0 9px 9px 0; padding-right:10px}
+.cnt{
+  width:100%; max-width:54px; padding:6px 4px; text-align:center; border-radius:7px;
+  border:1px solid var(--border); background:var(--surface); font-variant-numeric:tabular-nums;
+  font-weight:600;
+}
+.cnt:focus{outline:2px solid var(--series); outline-offset:-1px}
+.cnt.has{background:var(--series-wash); border-color:var(--series-soft); color:var(--series-deep)}
+.tally th.sp, .tally td.sp{padding-left:10px}
+.tally .sum{text-align:center; font-variant-numeric:tabular-nums; color:var(--ink-2); font-size:12.5px; padding:0 10px}
+.tally .avg{text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:var(--series); font-size:15px; padding:0 4px}
+
+/* ── 입력: 응답자별 ────────────────────────────────── */
+.ppl{width:100%; border-collapse:separate; border-spacing:0 3px; font-size:13px}
+.ppl th{font-size:11px; font-weight:600; color:var(--muted); padding:0 2px 5px; text-align:center; line-height:1.25}
+.ppl th.l{text-align:left; padding-left:10px}
+.ppl tr.r{background:var(--surface-2)}
+.ppl td{padding:0}
+.ppl td.nm{padding:5px 8px 5px 10px; border-radius:9px 0 0 9px}
+.ppl td.last{border-radius:0 9px 9px 0; padding-right:6px; text-align:center}
+.nameinput{
+  width:100%; min-width:76px; padding:5px 7px; border-radius:7px;
+  border:1px solid transparent; background:transparent; font-weight:600;
+}
+.nameinput:hover{border-color:var(--border); background:var(--surface)}
+.nameinput:focus{outline:0; border-color:var(--series); background:var(--surface)}
+.del{
+  width:24px; height:24px; border-radius:6px; border:0; background:transparent;
+  color:var(--muted); font-size:15px; line-height:1;
+}
+.del:hover{background:var(--surface-3); color:var(--critical)}
+
+/* ── 차트 ──────────────────────────────────────────── */
+.chartwrap{position:relative}
+svg.radar{display:block; width:100%; height:auto}
+.legend{display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-top:2px; font-size:12.5px; color:var(--ink-2)}
+.legend i{display:inline-block; width:22px; height:0; vertical-align:middle; margin-right:6px; border-top-width:2.5px; border-top-style:solid}
+.legend .sw{display:inline-block; width:13px; height:13px; border-radius:3px; vertical-align:-2px; margin-right:6px}
+
+.tip{
+  position:absolute; pointer-events:none; opacity:0; transform:translate(-50%,-100%);
+  background:#0b0b0b; color:#fff; padding:8px 11px; border-radius:8px;
+  font-size:12.5px; line-height:1.5; white-space:nowrap; z-index:20;
+  transition:opacity .1s; box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.tip b{color:#fff}
+:root[data-theme="dark"] .tip{background:#2c2c2a; border:1px solid rgba(255,255,255,.14)}
+.tip .kv{display:flex; justify-content:space-between; gap:16px; opacity:.82}
+.tip .kv b{font-weight:700; opacity:1}
+.tip .hd{font-weight:700; font-size:13.5px; margin-bottom:3px}
+
+/* ── 요약 스탯 ─────────────────────────────────────── */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:10px; margin-top:4px}
+.stat{background:var(--surface-2); border-radius:10px; padding:11px 13px}
+.stat .k{font-size:11.5px; color:var(--muted); font-weight:600}
+.stat .v{font-size:25px; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; margin-top:2px}
+.stat .v small{font-size:13px; color:var(--muted); font-weight:600}
+.stat .d{font-size:11.5px; color:var(--ink-2); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* ── 갭 막대 ───────────────────────────────────────── */
+.gaps{display:flex; flex-direction:column; gap:9px}
+.grow{display:grid; grid-template-columns:118px 1fr 132px; gap:12px; align-items:center}
+/* 좁은 화면에선 막대를 한 줄 아래로 내려 길이를 살린다 */
+@media (max-width:680px){
+  .grow{grid-template-columns:1fr auto; grid-template-areas:"lbl val" "trk trk"; gap:3px 10px}
+  .grow .gl{grid-area:lbl; text-align:left}
+  .grow .gv{grid-area:val}
+  .grow .gtrack{grid-area:trk}
+}
+.grow .gl{font-size:13px; font-weight:600; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gtrack{position:relative; height:19px; background:var(--surface-2); border-radius:5px}
+.gbar{position:absolute; left:0; top:0; bottom:0; background:var(--series); border-radius:3px 5px 5px 3px; transition:width .45s cubic-bezier(.22,1,.36,1)}
+.gtick{position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--target); border-radius:1px}
+.gtick::after{
+  content:''; position:absolute; left:-2.5px; top:0; width:7px; height:6px;
+  background:var(--target); clip-path:polygon(50% 100%, 0 0, 100% 0);
+}
+.grow .gv{font-size:12.5px; font-variant-numeric:tabular-nums; color:var(--muted); white-space:nowrap}
+.grow .gv b{color:var(--ink); font-size:14.5px}
+
+/* ── 표 ────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto; margin:0 -4px}
+table.dt{width:100%; border-collapse:collapse; font-size:13px; min-width:660px}
+table.dt th{
+  font-size:11.5px; font-weight:600; color:var(--muted); text-align:right;
+  padding:0 10px 8px; border-bottom:1px solid var(--grid); white-space:nowrap;
+}
+table.dt th.l{text-align:left}
+table.dt td{padding:9px 10px; border-bottom:1px solid var(--grid); text-align:right; font-variant-numeric:tabular-nums}
+table.dt td.l{text-align:left}
+table.dt tr:last-child td{border-bottom:0}
+table.dt tbody tr:hover{background:var(--surface-2)}
+table.dt td.big{font-size:15px; font-weight:700; color:var(--series)}
+.pill{
+  display:inline-flex; align-items:center; gap:5px; padding:2.5px 9px 2.5px 7px;
+  border-radius:999px; font-size:11.5px; font-weight:700; background:var(--surface-2); color:var(--ink-2);
+  white-space:nowrap;
+}
+.pill i{width:8px; height:8px; border-radius:50%; flex:none}
+.dot-critical{background:#d03b3b} .dot-serious{background:#ec835a}
+.dot-warning{background:#fab219} .dot-good{background:#0ca30c}
+
+/* ── 인사이트 ──────────────────────────────────────── */
+.ins{display:grid; grid-template-columns:repeat(auto-fit,minmax(272px,1fr)); gap:12px}
+.inscard{background:var(--surface-2); border-radius:10px; padding:13px 15px; border-left:3px solid var(--series)}
+.inscard.c-critical{border-left-color:#d03b3b}
+.inscard.c-warn{border-left-color:#fab219}
+.inscard.c-good{border-left-color:#0ca30c}
+.inscard h3{font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.02em}
+.inscard p{margin:5px 0 0; font-size:13.5px; line-height:1.6; color:var(--ink)}
+.inscard p b{color:var(--series); font-weight:700}
+.inscard .q{margin-top:7px; font-size:12.5px; color:var(--ink-2)}
+
+/* ── 원칙 상세 ─────────────────────────────────────── */
+.detail{display:grid; grid-template-columns:1fr 296px; gap:22px}
+@media (max-width:760px){ .detail{grid-template-columns:1fr} }
+.detail .dnum{
+  display:inline-grid; place-items:center; width:30px; height:30px; border-radius:8px;
+  background:var(--series); color:#fff; font-weight:700; font-size:14px; margin-right:9px; vertical-align:-7px;
+}
+.detail h2{font-size:19px; display:inline}
+.detail .en{font-size:13px; color:var(--muted); font-weight:600; margin-left:8px}
+.detail .lead{margin:11px 0 0; font-size:14px; color:var(--ink-2); line-height:1.65}
+.checks{list-style:none; margin:15px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
+.checks li{
+  position:relative; padding:9px 12px 9px 34px; background:var(--surface-2);
+  border-radius:9px; font-size:13.5px; line-height:1.5;
+}
+.checks li::before{
+  content:'?'; position:absolute; left:11px; top:10px; width:16px; height:16px; border-radius:50%;
+  background:var(--series); color:#fff; font-size:10.5px; font-weight:700; display:grid; place-items:center;
+}
+.side h3{font-size:11.5px; color:var(--muted); letter-spacing:.03em; margin-bottom:6px}
+.side .box{background:var(--surface-2); border-radius:9px; padding:12px 14px; font-size:13px; line-height:1.6; color:var(--ink-2)}
+.side .box + h3{margin-top:15px}
+.side .box b{color:var(--ink)}
+.levels{list-style:none; margin:0; padding:0; font-size:12.5px}
+.levels li{display:flex; gap:9px; padding:5px 0; border-bottom:1px solid var(--grid); color:var(--ink-2)}
+.levels li:last-child{border-bottom:0}
+.levels li b{flex:none; width:14px; color:var(--series); font-variant-numeric:tabular-nums}
+.levels li span{flex:none; width:34px; font-weight:700; color:var(--ink)}
+
+/* ── 가이드 ────────────────────────────────────────── */
+details.guide{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r);
+  box-shadow:var(--shadow); margin-bottom:16px; overflow:hidden;
+}
+details.guide > summary{
+  padding:15px 20px; font-weight:700; font-size:14.5px; cursor:pointer; list-style:none;
+  display:flex; align-items:center; gap:9px;
+}
+details.guide > summary::-webkit-details-marker{display:none}
+details.guide > summary::before{content:'▸'; color:var(--series); transition:transform .15s}
+details.guide[open] > summary::before{transform:rotate(90deg)}
+details.guide > summary:hover{background:var(--surface-2)}
+.guidebody{padding:0 20px 20px; font-size:13.5px; line-height:1.7; color:var(--ink-2)}
+.guidebody ol{margin:0; padding-left:20px}
+.guidebody li{margin-bottom:9px}
+.guidebody li b{color:var(--ink)}
+.guidebody .note{
+  margin-top:14px; padding:12px 14px; background:var(--surface-2);
+  border-radius:9px; border-left:3px solid #fab219; font-size:13px;
+}
+
+.foot{text-align:center; font-size:11.5px; color:var(--muted); padding:8px 0 0; line-height:1.7}
+
+/* ── 시작 화면 : 조사 방식 고르기 ──────────────────── */
+.pickgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(232px,1fr)); gap:12px; margin-top:18px}
+.pick{
+  text-align:left; padding:15px 17px; border-radius:13px; border:1.5px solid var(--border);
+  background:var(--surface); color:var(--ink); display:flex; flex-direction:column; gap:7px;
+  transition:border-color .12s, background .12s, box-shadow .12s;
+}
+.pick:hover{border-color:var(--series-soft); background:var(--series-wash)}
+.pick[aria-pressed="true"]{border-color:var(--series); background:var(--series-wash); box-shadow:0 0 0 3px var(--series-wash)}
+.pick .pk{display:flex; align-items:center; gap:9px}
+.pick .pk i{
+  flex:none; width:26px; height:26px; border-radius:8px; background:var(--surface-3); color:var(--ink-2);
+  display:grid; place-items:center; font-size:12px; font-weight:700; font-style:normal;
+}
+.pick[aria-pressed="true"] .pk i{background:var(--series); color:#fff}
+.pick .pk b{font-size:15.5px}
+.pick p{margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.55}
+.pick .when{
+  font-size:11.5px; color:var(--muted); margin-top:auto; padding-top:7px;
+  border-top:1px solid var(--grid); line-height:1.5;
+}
+.pickextra{
+  margin-top:16px; padding:14px 16px; background:var(--surface-2); border-radius:11px;
+  display:flex; flex-direction:column; gap:11px;
+}
+.startrow{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:18px}
+.resume{
+  margin-top:14px; padding:11px 14px; border-radius:10px; font-size:13px; line-height:1.55;
+  background:var(--series-wash); border-left:3px solid var(--series); color:var(--ink);
+}
+
+/* ── 진행 막대 ─────────────────────────────────────── */
+.stepper{
+  display:flex; gap:5px; overflow-x:auto; padding:6px; margin-bottom:13px;
+  background:var(--surface); border:1px solid var(--border); border-radius:11px; box-shadow:var(--shadow);
+}
+.sc{
+  display:flex; align-items:center; gap:7px; flex:1 1 0; min-width:0;
+  padding:8px 9px; border:0; border-radius:8px; background:transparent; color:var(--muted);
+  white-space:nowrap; overflow:hidden; transition:background .12s;
+}
+.sc i{
+  flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  background:var(--surface-3); color:var(--ink-2); font-size:11.5px; font-weight:700; font-style:normal;
+}
+.sc span{font-size:12.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis}
+.sc:hover{background:var(--surface-2)}
+.sc.done i{background:var(--series); color:#fff}
+.sc.done span{color:var(--ink-2)}
+.sc[aria-current="true"]{background:var(--series-wash)}
+.sc[aria-current="true"] i{background:var(--series); color:#fff}
+.sc[aria-current="true"] span{color:var(--ink); font-weight:700}
+.sc.res{flex:0 0 auto; border-left:1px solid var(--border); margin-left:3px; padding-left:12px}
+.sc.res i{background:var(--surface-3)}
+.sc.res[aria-current="true"] i{background:var(--series)}
+@media (max-width:820px){ .sc span{display:none} .sc{flex:0 0 auto} .sc.res span{display:inline} }
+
+/* ── 진행 설정 ─────────────────────────────────────── */
+details.setup{
+  background:var(--surface); border:1px solid var(--border); border-radius:11px;
+  box-shadow:var(--shadow); margin-bottom:13px; overflow:hidden;
+}
+details.setup > summary{
+  padding:10px 18px; font-size:12.5px; font-weight:700; cursor:pointer; list-style:none;
+  display:flex; gap:8px; align-items:center; color:var(--ink-2);
+}
+details.setup > summary::-webkit-details-marker{display:none}
+details.setup > summary::before{content:'⚙'; color:var(--series); font-size:13px}
+details.setup > summary em{font-style:normal; font-weight:600; color:var(--muted)}
+details.setup > summary:hover{background:var(--surface-2)}
+.setupbody{padding:2px 18px 16px; display:flex; flex-direction:column; gap:11px}
+.setrow{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.setlabel{font-size:12.5px; font-weight:700; color:var(--muted); width:74px; flex:none}
+.sethint{font-size:12px; color:var(--muted)}
+.seg{display:inline-flex; gap:3px; padding:3px; background:var(--surface-2); border-radius:9px}
+.seg button{
+  padding:6px 12px; border:0; border-radius:7px; background:transparent;
+  color:var(--ink-2); font-size:12.5px; font-weight:600;
+}
+.seg button:hover{background:var(--surface-3)}
+.seg button[aria-selected="true"]{background:var(--surface); color:var(--series); box-shadow:var(--shadow)}
+
+/* ── 단계 화면 ─────────────────────────────────────── */
+.step{padding:22px 26px}
+.stephd{display:flex; align-items:flex-start; gap:14px}
+.stepno{
+  flex:none; width:40px; height:40px; border-radius:11px; background:var(--series); color:#fff;
+  display:grid; place-items:center; font-size:18px; font-weight:700;
+}
+.stephd h2{font-size:23px; line-height:1.25}
+.stephd .en{display:block; font-size:12.5px; color:var(--muted); font-weight:600; margin-top:2px}
+.steplead{margin:12px 0 0; font-size:14.5px; color:var(--ink-2); line-height:1.7; max-width:64ch}
+.stepgrid{display:grid; grid-template-columns:1fr 292px; gap:26px; margin-top:20px}
+@media (max-width:880px){ .stepgrid{grid-template-columns:1fr; gap:20px} }
+.asklabel{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.02em; margin-bottom:9px}
+
+/* 질문 + 점수 */
+.qlist{display:flex; flex-direction:column; gap:10px}
+.qitem{background:var(--surface-2); border-radius:11px; padding:13px 15px; border:1px solid transparent}
+.qitem.answered{background:var(--surface); border-color:var(--series-soft)}
+.qtext{display:flex; gap:9px; font-size:14px; line-height:1.55; font-weight:600; color:var(--ink)}
+.qtext b{
+  flex:none; width:19px; height:19px; border-radius:50%; background:var(--series); color:#fff;
+  font-size:11px; display:grid; place-items:center; margin-top:2px; font-weight:700;
+}
+.chips{display:flex; gap:6px; margin-top:11px; flex-wrap:wrap; align-items:stretch}
+.chip{
+  min-width:52px; padding:7px 9px; border-radius:8px; border:1px solid var(--border);
+  background:var(--surface); color:var(--ink-2); font-size:13.5px; font-weight:700; line-height:1.15;
+  transition:background .1s, border-color .1s, color .1s;
+}
+.chip small{display:block; font-size:10px; font-weight:600; color:var(--muted); margin-top:2px}
+.chip:hover{border-color:var(--series); background:var(--series-wash)}
+.chip.on{background:var(--series); border-color:var(--series); color:#fff}
+.chip.on small{color:rgba(255,255,255,.82)}
+.chip.clear{min-width:0; border-style:dashed; font-weight:600; color:var(--muted); font-size:12px}
+.chip.clear:hover{border-color:var(--critical); color:var(--critical); background:transparent}
+
+/* 현재 점수 큰 표시 */
+.scorebox{background:var(--surface-2); border-radius:11px; padding:16px 18px; text-align:center}
+.scorebox .n{font-size:46px; font-weight:700; color:var(--series); line-height:1; font-variant-numeric:tabular-nums}
+.scorebox .n small{font-size:16px; color:var(--muted); font-weight:600}
+.scorebox .lv{font-size:13.5px; font-weight:700; margin-top:5px; color:var(--ink)}
+.scorebox .sub{font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5}
+
+/* 거수 집계 단계 */
+.tallystep{display:flex; flex-direction:column; gap:7px}
+.tlrow{
+  display:grid; grid-template-columns:104px 1fr 70px 56px; gap:10px; align-items:center;
+  background:var(--surface-2); border-radius:10px; padding:8px 12px;
+}
+@media (max-width:560px){ .tlrow{grid-template-columns:88px 1fr 60px 50px; gap:7px; padding:7px 9px} }
+.tlrow .lv{font-size:13.5px; font-weight:700}
+.tlrow .lv small{display:block; font-size:11px; color:var(--muted); font-weight:600}
+.tlbar{height:10px; border-radius:5px; background:var(--surface-3); overflow:hidden}
+.tlbar i{display:block; height:100%; border-radius:5px; transition:width .3s cubic-bezier(.22,1,.36,1)}
+.plus{
+  padding:7px 0; border-radius:8px; border:1px solid var(--border); background:var(--surface);
+  font-weight:700; color:var(--series); font-size:13px;
+}
+.plus:hover{background:var(--series); color:#fff; border-color:var(--series)}
+
+/* 응답자별 단계 */
+.pplstep{display:grid; grid-template-columns:repeat(auto-fill,minmax(216px,1fr)); gap:8px}
+.pcard{display:flex; align-items:center; gap:7px; background:var(--surface-2); border-radius:10px; padding:7px 9px}
+.pcard .nameinput{flex:1; min-width:0; font-size:12.5px}
+
+/* 이동 버튼 */
+.navrow{display:flex; gap:9px; align-items:center; margin-bottom:16px; flex-wrap:wrap}
+.navrow .spacer{flex:1}
+.btnbig{padding:11px 20px; font-size:14.5px; border-radius:10px}
+.navhint{font-size:12px; color:var(--muted)}
+
+/* ── 발표 모드 ─────────────────────────────────────── */
+body.present details.setup, body.present details.guide,
+body.present .hide-present{display:none !important}
+body.present .cols{grid-template-columns:1fr}
+body.present .wrap{max-width:1180px}
+body.present .card{padding:24px 28px}
+body.present .stat .v{font-size:32px}
+body.present .grow{grid-template-columns:150px 1fr 112px}
+body.present .grow .gl{font-size:15px}
+/* 발표 모드에서는 질문을 프로젝터용으로 키운다 */
+body.present .stephd h2{font-size:31px}
+body.present .stepno{width:50px; height:50px; font-size:22px; border-radius:13px}
+body.present .steplead{font-size:17px}
+body.present .qtext{font-size:17px}
+body.present .qtext b{width:22px; height:22px; font-size:12px}
+body.present .chip{min-width:62px; font-size:15px; padding:9px 11px}
+body.present .scorebox .n{font-size:56px}
+
+/* ── 인쇄 ──────────────────────────────────────────── */
+@media print{
+  :root{--shadow:none}
+  body{background:#fff}
+  .toolbar,.modebar,.inputcard,details.guide,.tip,.hide-print{display:none !important}
+  .wrap{max-width:100%; padding:0}
+  .cols{grid-template-columns:1fr}
+  .card{break-inside:avoid; border:1px solid #ddd; margin-bottom:12px}
+  /* 네이비 밴드를 종이에 그대로 찍으면 잉크만 먹으므로 흰 바탕으로 뒤집는다.
+     로고가 흰색뿐이라 반전해서 검게 만든다 */
+  .topbar{background:#fff !important; border-color:#ddd !important}
+  .logorow img{filter:invert(1)}
+  .topbar .brand .eyebrow{color:#2954e5 !important; border-left-color:#d8deeb !important}
+  .topbar .brand input.titlefield{color:#171a2b !important}
+  .topbar .brand .sub, .topbar .brand .sub .nameinput{color:#434a61 !important}
+}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+/* display 를 지정한 요소는 hidden 속성만으로 안 사라진다 (.stepper 가 flex 라서) */
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ── 헤더 ─────────────────────────────────────── -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logorow">
+        <img id="dhLogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAugAAACVCAMAAAA9p/+UAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAzUExURQAAAP///////////////////////////////////////////////////////////////7eV4oIAAAAQdFJOUwAQIDBAUGBwgJCgsMDQ4PBU4KjIAAAACXBIWXMAAC4jAAAuIwF4pT92AAAO+ElEQVR4Xu2d25qrKBBGd87m0LHf/2kn0UpaoU6ANqTnXxfzzW6RGFlBKEv8BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaITNvrse6f9tutuDa9cd9hv6CwDNszmcv74fdPRvi831WZrob90BtoPm2Rzf2jpF392p/A9f5x1tBKBFDhdS9YlP9GNPxef0F7gO2mRzmvfNLtGnv4yA+wljGNAcmy7smh2ib4fBvMxlSwUBaIJYc4/oe37YMgWqg4Y4xhNKh+gdFdSB6qARtjdyco4h+iyqqNG7BvsArIzUMet+MlFFkfuedgKgFvJ8UhVdiCpKnBGAAVU5yMJqoitRRZ47wuqgImfykEMW3YoqspxoZwB+mw0/CyVE0R1RRY4Lhi+gChu9Y5ZE90UVGb5STKd9DG6327k7pAYw97R3jDovUb45ZtsNszM6Zr7R9auAzlfCQJ128dHfupQ5AERfj+1+Tv27KJbnfKOnRBVjer+OtIefuz+NDKKvR3iO9DP6C5ies4d4pG25+E2nHZLwppFB9PVoTXTbc+YQN8lRxQi36VQ+kd6VcADR16Mx0Y156EB0iFlRxRCv6VQ8Hce9qbZE3+6P3YPr7fnfYwOD2iLaEt3jeXSIyr2lFJyxFyqdQW9G7JsRfXu8MHP72+X4uba3JbprCBIcotzKiXxRhTpUOAsrutOG6IezMrG/Xw5UzKYgDjZC9SxCU6Kf6CB0ZodYElUMuVCdKlQ2E71Tb0D0rWb5SH929uuriL6j8KAH2mXAJ/owWCuB6tHZ0TEYTCsriyqGeBbSoKK5XLUBUnXRt85Z/dVV7yqip1RKuwz4RP+Vi9DGKe3kEEujiiGOCSmVzEbLIqssulfzJ1dHrw7Rebyn+ecQZTEycUxIqWQ+SninruintEm9fkhPIDrLgYqarCj695lqlqGCJYgjpJqiC49zKXxZnTpE5/AOXNYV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" alt="DH 오토리드">
+        <span class="eyebrow">ISO 9001 · 품질경영 7원칙 자가진단</span>
+      </div>
+      <input class="titlefield" id="fTitle" value="우리 회사는 지금 몇 점일까?" aria-label="제목">
+      <div class="sub">
+        <input id="fOrg" class="nameinput" style="display:inline-block;width:auto;min-width:130px;padding:2px 6px;font-weight:600"
+               placeholder="교육 과정 / 회사명" aria-label="부제">
+        <span id="fDate"></span>
+      </div>
+    </div>
+    <div class="toolbar hide-print">
+      <button class="btn primary" id="btnPresent">발표 모드</button>
+      <button class="btn" id="btnTheme">다크</button>
+      <button class="btn" id="btnPng">차트 PNG</button>
+      <button class="btn" id="btnCsv">CSV</button>
+      <button class="btn" id="btnSave">저장</button>
+      <button class="btn" id="btnLoad">불러오기</button>
+      <button class="btn" id="btnPrint">인쇄</button>
+      <button class="btn danger" id="btnReset">초기화</button>
+    </div>
+  </div>
+
+  <!-- ── 진행 막대 : 1~7 원칙을 차례로, 결과는 맨 끝 ── -->
+  <nav class="stepper" id="stepper" aria-label="진행 단계"></nav>
+
+  <!-- ── 진행 설정 (접어둔 채로 시작) ─────────────── -->
+  <details class="setup hide-print" id="setupBox">
+    <summary>진행 설정 <em id="setupSummary"></em></summary>
+    <div class="setupbody">
+      <div class="setrow">
+        <span class="setlabel">점수 수집</span>
+        <div class="seg" id="modeSeg" role="tablist">
+          <button role="tab" data-mode="consensus" aria-selected="true">합의 점수</button>
+          <button role="tab" data-mode="tally" aria-selected="false">거수 집계</button>
+          <button role="tab" data-mode="people" aria-selected="false">응답자별</button>
+        </div>
+        <button class="btn" id="btnBackIntro">방식 다시 고르기</button>
+        <span class="sethint" id="modeHint"></span>
+      </div>
+      <div class="setrow" id="qmodeRow">
+        <span class="setlabel">채점 단위</span>
+        <div class="seg" id="qmodeSeg" role="tablist">
+          <button role="tab" data-qmode="question" aria-selected="true">질문별 (3문항 평균)</button>
+          <button role="tab" data-qmode="principle" aria-selected="false">원칙별 한 번에</button>
+        </div>
+        <span class="sethint">질문 3개를 각각 매기면 &ldquo;왜 3점인지&rdquo;를 설명할 수 있습니다</span>
+      </div>
+      <div class="setrow">
+        <span class="setlabel">목표 수준</span>
+        <select id="selTarget" style="padding:6px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-weight:600">
+          <option value="3">3.0 정착</option>
+          <option value="3.5">3.5</option>
+          <option value="4" selected>4.0 관리</option>
+          <option value="4.5">4.5</option>
+          <option value="5">5.0 선도</option>
+          <option value="custom">원칙별 지정</option>
+        </select>
+        <span class="sethint">결과 단계의 표에서 원칙마다 다르게 잡을 수도 있습니다</span>
+      </div>
+    </div>
+  </details>
+
+  <!-- ── 지금 묻는 원칙 (또는 마지막 결과 안내) ───── -->
+  <section class="card step" id="stepCard"></section>
+
+  <!-- ── 이동 ─────────────────────────────────────── -->
+  <div class="navrow hide-print" id="navrow"></div>
+
+  <!-- ══ 결과 : 7개를 다 묻고 난 뒤에만 열린다 ══════ -->
+  <div id="results" hidden>
+
+    <section class="card">
+      <header>
+        <h2>진단 결과</h2>
+        <span class="hint" id="chartHint"></span>
+        <span class="spacer"></span>
+        <label class="hint hide-present" style="display:flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="chkRange"> 응답 범위
+        </label>
+        <label class="hint hide-present" style="display:flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="chkTarget" checked> 목표선
+        </label>
+      </header>
+      <div class="cols" style="grid-template-columns:minmax(420px,1.05fr) minmax(300px,.75fr)">
+        <div>
+          <div class="chartwrap" id="chartwrap">
+            <svg class="radar" id="radar" viewBox="0 0 620 540" role="img"
+                 aria-label="품질경영 7원칙 방사형 진단 차트"></svg>
+            <div class="tip" id="tip" aria-hidden="true"></div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="stats" id="stats" style="grid-template-columns:repeat(auto-fit,minmax(128px,1fr));align-content:start"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>원칙별 현재 수준과 목표 갭</h2>
+        <span class="hint">낮은 순 정렬 — 방사형 차트는 인상, 이 막대가 정확한 비교입니다</span>
+      </header>
+      <div class="gaps" id="gaps"></div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>상세 집계</h2>
+        <span class="hint" id="tableHint"></span>
+      </header>
+      <div class="tblwrap">
+        <table class="dt" id="dtable">
+          <thead>
+            <tr>
+              <th class="l">원칙</th>
+              <th>현재</th><th>최저</th><th>최고</th><th>편차</th>
+              <th>목표</th><th>갭</th><th class="l">우선순위</th>
+            </tr>
+          </thead>
+          <tbody id="dtbody"></tbody>
+          <tfoot id="dtfoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>토론 포인트</h2>
+        <span class="hint">점수에서 자동으로 뽑은 질문 — 그대로 청중에게 던지면 됩니다</span>
+      </header>
+      <div class="ins" id="insights"></div>
+    </section>
+
+  </div>
+
+  <!-- ── 강사 가이드 ───────────────────────────────── -->
+  <details class="guide hide-print">
+    <summary>실습 진행 가이드 (강사용) · 15~25분</summary>
+    <div class="guidebody">
+      <ol>
+        <li><b>채점 기준부터 합의 (2분)</b> — 1~5점의 뜻(없음 / 시작 / 정착 / 관리 / 선도)을 먼저 못 박습니다.
+          이걸 안 하면 점수가 사람마다 다른 자를 씁니다. 기준표는 모든 단계의 오른쪽에 계속 떠 있습니다.</li>
+        <li><b>1번부터 7번까지 한 원칙씩 (10~15분)</b> — 화면에는 지금 묻는 원칙 하나만 나옵니다.
+          정의를 읽어 주고, 진단 질문 3개를 하나씩 던지면서 <b>그 자리에서 점수를 찍습니다.</b>
+          다 찍으면 오른쪽 큰 숫자가 그 원칙의 점수입니다. <b>다음 →</b> 으로 넘어갑니다.</li>
+        <li><b>차트는 일부러 마지막에 (2분)</b> — 7개를 다 묻기 전에는 차트가 나오지 않습니다.
+          먼저 보여 주면 청중이 그림에 점수를 맞추게 되기 때문입니다. 마지막 <b>결과</b> 단계에서 한 번에 공개합니다.
+          <b>발표 모드</b>를 켜면 입력 설정이 사라지고 화면이 커집니다.</li>
+        <li><b>토론 (5분)</b> — &lsquo;토론 포인트&rsquo; 카드의 질문을 읽습니다. 특히 <b>편차가 큰 원칙</b>은
+          같은 회사를 보는 눈이 갈린다는 뜻이라, 점수 자체보다 얘깃거리가 많습니다.</li>
+        <li><b>마무리</b> — 갭이 가장 큰 1~2개를 다음 달 개선 과제로 적어두고,
+          차트를 PNG로 저장하거나 인쇄해 남깁니다.</li>
+      </ol>
+      <div class="note">
+        <b>방사형 차트의 함정 한 가지.</b> 면적은 점수에 비례하지 않고(제곱으로 커집니다), 축 순서를 바꾸면 모양도 바뀝니다.
+        그래서 &lsquo;넓이&rsquo;로 좋다·나쁘다를 말하지 말고, <b>어느 축이 안으로 들어왔는지</b>만 읽으세요.
+        정확한 크기 비교는 그 아래 막대 그래프로 합니다.
+      </div>
+    </div>
+  </details>
+
+  <p class="foot">
+    7원칙 원문 출처 — <b>ISO 9000:2015 「2.3 품질경영원칙」</b> (ISO 9001:2015 가 그 위에 요구사항을 세움).<br>
+    IATF 16949:2016 은 ISO 9001:2015 와 함께 적용되는 자동차 산업 보충 규격이며, 7원칙이 IATF 문서에 따로 나열되어 있지는 않습니다.<br>
+    1~5점 성숙도 척도와 진단 질문은 교육 실습용으로 구성한 것으로, 규격이 정한 평가 기준이 아닙니다.
+  </p>
+</div>
+
+<input type="file" id="fileInput" accept="application/json,.json" class="sr">
+
+<script>
+"use strict";
+
+/* ══════════════════════════════════════════════════════════════
+   1. 내용 — 고칠 일이 있으면 여기만 보면 됩니다
+   ══════════════════════════════════════════════════════════════ */
+
+/* desc = 채점 기준표에 쓰는 짧은 말 · line = 토론 카드에 쓰는 완성 문장 */
+const LEVELS = [
+  { n:1, name:"없음",  desc:"인식도 활동도 거의 없다",
+    line:"규격이 요구하는 활동이 사실상 시작되지 않은 상태입니다." },
+  { n:2, name:"시작",  desc:"일부 부서·개인 차원에서만 한다",
+    line:"하는 사람은 하지만, 아직 조직의 일로 자리 잡지는 않은 상태입니다." },
+  { n:3, name:"정착",  desc:"절차로 문서화되어 전사가 지킨다",
+    line:"절차가 서 있고 전사가 지키지만, 성과를 숫자로 보고 있지는 않은 상태입니다." },
+  { n:4, name:"관리",  desc:"지표로 측정하고 결과를 경영에 반영한다",
+    line:"지표로 측정하고, 그 결과가 실제 경영 판단에 쓰이는 상태입니다." },
+  { n:5, name:"선도",  desc:"지속 개선되며 업계 모범 수준이다",
+    line:"스스로 굴러가며 개선되고, 밖에서 배우러 오는 상태입니다." }
+];
+
+const PRINCIPLES = [
+  {
+    id:"p1", no:1, ko:"고객 중시", en:"Customer focus", short:"고객 중시",
+    lines:["고객 중시"],
+    lead:"품질경영의 일차 목표는 고객 요구사항을 충족하고, 나아가 고객의 기대를 넘어서려 노력하는 것이다.",
+    checks:[
+      "고객이 말하지 않은 기대까지 파악해 설계와 공정에 반영하고 있는가?",
+      "고객별 요구사항(CSR)과 불만·클레임이 담당자 머릿속이 아니라 조직의 기록으로 관리되는가?",
+      "고객만족도를 정기적으로 측정하고, 그 결과가 실제 개선 과제로 이어지는가?"
+    ],
+    iatf:"고객별 요구사항(CSR)의 식별과 전개, 고객만족 모니터링, 고객 스코어카드 대응"
+  },
+  {
+    id:"p2", no:2, ko:"리더십", en:"Leadership", short:"리더십",
+    lines:["리더십"],
+    lead:"모든 계층의 리더는 조직의 목적과 방향을 일치시키고, 인원이 품질목표 달성에 적극 참여하는 여건을 만든다.",
+    checks:[
+      "경영진이 품질방침과 목표를 직접 말하고, 그것이 부서 목표까지 내려와 있는가?",
+      "품질이 납기·원가와 부딪힐 때 경영진의 결정 기준이 일관적인가?",
+      "프로세스마다 소유자가 정해져 있고, 그 사람에게 실제 결정 권한이 있는가?"
+    ],
+    iatf:"기업 책임 방침, 프로세스 소유자 지정, 품질을 앞세우는 경영진의 의사결정"
+  },
+  {
+    id:"p3", no:3, ko:"인원의 적극 참여", en:"Engagement of people", short:"인원 참여",
+    lines:["인원의","적극 참여"],
+    lead:"역량을 갖추고 권한을 받은 인원이 조직 전체에서 적극 참여할 때, 가치를 창출하는 능력이 높아진다.",
+    checks:[
+      "현장 작업자가 자기 공정의 불량이 고객에게 어떤 영향을 주는지 설명할 수 있는가?",
+      "개선 제안이나 이상 신고를 했을 때 불이익 없이 다뤄지는가?",
+      "교육이 출석 기록으로 끝나지 않고 역량 평가로 확인되는가?"
+    ],
+    iatf:"부적합이 고객에게 미치는 영향에 대한 인식, 작업자 역량·교육훈련·동기부여"
+  },
+  {
+    id:"p4", no:4, ko:"프로세스 접근법", en:"Process approach", short:"프로세스",
+    lines:["프로세스","접근법"],
+    lead:"활동을 서로 연관된 프로세스로 이해하고 관리할 때, 일관되고 예측 가능한 결과가 나온다.",
+    checks:[
+      "공정흐름도 · PFMEA · 관리계획서가 같은 공정을 같게 기술하고 있는가? (3정합)",
+      "프로세스마다 입력·출력·담당·지표가 문서로 정의돼 있는가?",
+      "부서와 부서 사이에서 일을 넘겨주는 지점에서 책임이 끊기지 않는가?"
+    ],
+    iatf:"공정흐름도·PFMEA·관리계획서의 정합, 프로세스 접근 방식의 심사"
+  },
+  {
+    id:"p5", no:5, ko:"개선", en:"Improvement", short:"개선",
+    lines:["개선"],
+    lead:"성공하는 조직은 개선에 지속적으로 초점을 맞춘다.",
+    checks:[
+      "같은 불량이 다시 나오는가? 재발 방지책이 유사 공정까지 수평 전개되는가?",
+      "문제 해결이 원인 분석 없이 &lsquo;작업자 주의 요망&rsquo;으로 끝나고 있지는 않은가?",
+      "실수 방지(Poka-yoke)와 공정 개선이 해마다 계획되고 집계되는가?"
+    ],
+    iatf:"지속적 개선, 문제 해결(8D 등), 실수 방지, 시정조치 유효성 검증"
+  },
+  {
+    id:"p6", no:6, ko:"증거기반 의사결정", en:"Evidence-based decision making", short:"증거기반",
+    lines:["증거기반","의사결정"],
+    lead:"데이터와 정보의 분석·평가에 기초한 의사결정이, 원하는 결과를 낼 가능성이 더 높다.",
+    checks:[
+      "회의에서 &lsquo;느낌상&rsquo;, &lsquo;예전에는&rsquo;이 아니라 데이터로 결론이 나는가?",
+      "그 데이터 자체를 믿을 수 있는가? 측정시스템을 검증하고 있는가? (MSA)",
+      "공정이 관리 상태에 있는지 통계로 확인하는가? (SPC)"
+    ],
+    iatf:"측정시스템분석(MSA), 통계적 공정관리(SPC), 데이터에 기반한 경영검토"
+  },
+  {
+    id:"p7", no:7, ko:"관계 관리", en:"Relationship management", short:"관계 관리",
+    lines:["관계 관리"],
+    lead:"지속적인 성공을 위해, 조직은 공급자를 비롯한 이해관계자와의 관계를 관리한다.",
+    checks:[
+      "협력사를 단가만이 아니라 품질 실적으로 평가하고, 그 결과를 되돌려 주는가?",
+      "우리가 받은 고객 요구사항이 2차 협력사까지 전달되는가?",
+      "협력사의 품질시스템 구축을 지원하는 활동이 있는가?"
+    ],
+    iatf:"공급자 모니터링, 공급자 QMS 개발, 2차 공급자에 대한 요구사항 전개"
+  }
+];
+
+const N = PRINCIPLES.length;
+const IDS = PRINCIPLES.map(p => p.id);
+const BY_ID = Object.fromEntries(PRINCIPLES.map(p => [p.id, p]));
+
+/* ══════════════════════════════════════════════════════════════
+   2. 상태와 집계
+   ══════════════════════════════════════════════════════════════ */
+
+const STORE = "qm7-diagnosis-v1";
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmt = (v, d) => (v == null || Number.isNaN(v)) ? "–" : v.toFixed(d == null ? 1 : d);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+/* 1~5 사이 소수 점수를 가장 가까운 성숙도 단계로 */
+const levelOf = v => LEVELS[clamp(Math.round(v == null ? 1 : v), 1, 5) - 1];
+const levelName = v => v == null ? "–" : levelOf(v).name;
+/* 받침 유무에 따라 조사를 고른다 — 원칙 이름이 「…의사결정가」로 나오지 않게 */
+function jo(word, pair) {
+  const p = pair.split("/"), c = String(word).charCodeAt(String(word).length - 1);
+  const batchim = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0;
+  return batchim ? p[0] : p[1];
+}
+/* 이 페이지의 모든 색은 CSS 변수 한 곳에서 나온다 (다크모드·PNG 저장 모두 같은 값) */
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* 1~5 단계는 순서가 있는 값이므로 단일 색상 명도 램프를 쓴다 (범주형 색 아님) */
+const ord = i => cssv("--ord-" + (i + 1));
+
+const fill = v => Object.fromEntries(IDS.map(id => [id, v]));
+const fillTally = () => Object.fromEntries(IDS.map(id => [id, [0, 0, 0, 0, 0]]));
+
+const fillQ = () => Object.fromEntries(IDS.map(id => [id, [null, null, null]]));
+
+function defaults() {
+  return {
+    v: 2,
+    title: "우리 회사는 지금 몇 점일까?",
+    org: "",
+    started: false,             /* false = 조사 방식 고르는 시작 화면 */
+    mode: "consensus",
+    scoreMode: "question",      /* question = 질문 3개를 각각 · principle = 원칙당 한 점수 */
+    peopleCount: 5,             /* 응답자별을 고르면 시작할 때 만들어 둘 행 수 */
+    step: 0,                    /* 0~6 = 원칙, 7 = 결과 */
+    qscores: fillQ(),
+    consensus: fill(null),
+    tally: fillTally(),
+    people: [],
+    targets: fill(4),
+    targetPreset: "4",
+    showRange: false,
+    showTarget: true,
+    theme: "light"
+  };
+}
+let S = defaults();
+
+/* 원칙 하나의 집계 — 입력 방식이 셋이어도 결과 모양은 같다 */
+function statsFor(id) {
+  if (S.mode === "consensus") {
+    /* 질문별 채점이면 원칙 점수는 답한 문항들의 평균.
+       최저·최고·편차는 '사람 사이'가 아니라 '문항 사이' 값이 된다 (n 은 1로 둔다) */
+    if (S.scoreMode === "question") {
+      const q = S.qscores[id].filter(v => v != null);
+      if (!q.length) return { avg: null, min: null, max: null, sd: 0, n: 0, qn: 0, dist: null };
+      const a = q.reduce((x, y) => x + y, 0) / q.length;
+      const sq = q.reduce((x, v) => x + Math.pow(v - a, 2), 0);
+      return {
+        avg: a, min: Math.min.apply(null, q), max: Math.max.apply(null, q),
+        sd: Math.sqrt(sq / q.length), n: 1, qn: q.length, dist: null
+      };
+    }
+    const v = S.consensus[id];
+    if (v == null) return { avg: null, min: null, max: null, sd: 0, n: 0, dist: null };
+    return { avg: v, min: v, max: v, sd: 0, n: 1, dist: null };
+  }
+  if (S.mode === "tally") {
+    const c = S.tally[id];
+    const n = c.reduce((a, b) => a + b, 0);
+    if (!n) return { avg: null, min: null, max: null, sd: 0, n: 0, dist: c };
+    let sum = 0; c.forEach((k, i) => sum += k * (i + 1));
+    const avg = sum / n;
+    let sq = 0; c.forEach((k, i) => sq += k * Math.pow((i + 1) - avg, 2));
+    let lo = 0, hi = 0;
+    c.forEach((k, i) => { if (k > 0) { if (!lo) lo = i + 1; hi = i + 1; } });
+    return { avg, min: lo, max: hi, sd: Math.sqrt(sq / n), n, dist: c };
+  }
+  const vals = S.people.map(p => p.scores[id]).filter(v => typeof v === "number" && !Number.isNaN(v));
+  const n = vals.length;
+  if (!n) return { avg: null, min: null, max: null, sd: 0, n: 0, dist: null };
+  const avg = vals.reduce((a, b) => a + b, 0) / n;
+  const sq = vals.reduce((a, v) => a + Math.pow(v - avg, 2), 0);
+  return { avg, min: Math.min.apply(null, vals), max: Math.max.apply(null, vals), sd: Math.sqrt(sq / n), n, dist: null };
+}
+
+function allStats() { return PRINCIPLES.map(p => Object.assign({ p: p, target: S.targets[p.id] }, statsFor(p.id))); }
+function respondents() {
+  if (S.mode === "consensus") return 1;
+  if (S.mode === "people") return S.people.length;
+  return allStats().reduce((m, s) => Math.max(m, s.n), 0);
+}
+function overallAvg() {
+  const xs = allStats().map(s => s.avg).filter(v => v != null);
+  return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+}
+/* 갭(목표−현재)으로 우선순위를 나눈다. 색은 반드시 아이콘·라벨과 함께 쓴다 */
+function priority(gap) {
+  if (gap == null) return { key: "none", label: "–", tone: "good" };
+  if (gap >= 1.5) return { key: "critical", label: "최우선", tone: "critical" };
+  if (gap >= 1.0) return { key: "serious", label: "중점", tone: "serious" };
+  if (gap >= 0.5) return { key: "warning", label: "관찰", tone: "warning" };
+  return { key: "good", label: "양호", tone: "good" };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. 저장 / 복원
+   ══════════════════════════════════════════════════════════════ */
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* 시크릿 창 등 */ }
+}
+function restore() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && typeof o === "object") S = Object.assign(defaults(), o);
+    S.consensus = Object.assign(fill(null), S.consensus);
+    S.targets = Object.assign(fill(4), S.targets);
+    S.tally = Object.assign(fillTally(), S.tally);
+    S.qscores = Object.assign(fillQ(), S.qscores);
+    if (!Array.isArray(S.people)) S.people = [];
+    S.step = clamp(S.step | 0, 0, N);
+    if (typeof S.started !== "boolean") S.started = IDS.some(answered);
+  } catch (e) { S = defaults(); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 단계 화면 — 1번 원칙부터 7번까지 한 번에 하나씩 묻는다.
+      차트는 일부러 마지막 단계에서만 연다 (먼저 보여 주면 그림에 점수를 맞춘다)
+   ══════════════════════════════════════════════════════════════ */
+
+const RESULT_STEP = N;            /* 0~6 = 원칙, 7 = 결과. 그 앞에 시작 화면(S.started=false) */
+const MODE_HINT = {
+  consensus: "의견을 듣고 강사가 점수를 찍습니다",
+  tally: "원칙마다 손든 인원수를 셉니다",
+  people: "개인·조별로 점수를 받습니다"
+};
+const MODE_NAME = { consensus: "합의 점수", tally: "거수 집계", people: "응답자별" };
+
+/* 시작 화면에 늘어놓을 세 가지 방식 */
+const MODE_CARDS = [
+  {
+    id: "consensus", no: "1", title: "합의 점수",
+    desc: "질문을 던져 의견을 듣고, <b>강사가 점수를 찍습니다.</b> 가장 빠르고 준비할 것이 없습니다.",
+    when: "인원이 많거나 시간이 짧을 때 · 10~15분"
+  },
+  {
+    id: "tally", no: "2", title: "거수 집계",
+    desc: "원칙마다 &ldquo;1점인 분?&rdquo; 하고 <b>손든 인원을 셉니다.</b> 청중 전체의 의견이 분포로 남습니다.",
+    when: "의견이 갈리는 지점을 보고 싶을 때 · 15~20분"
+  },
+  {
+    id: "people", no: "3", title: "응답자별",
+    desc: "개인이나 조별로 <b>각자의 점수를 받습니다.</b> 누가 어떻게 봤는지가 그대로 남습니다.",
+    when: "조별 실습 · 부서 간 시각차를 보고 싶을 때 · 15~25분"
+  }
+];
+
+/* ── 시작 화면 ─────────────────────────────────────── */
+function renderIntro() {
+  const scored = IDS.filter(answered).length;
+  const extra =
+    S.mode === "consensus"
+      ? '<div class="setrow"><span class="setlabel">채점 단위</span>' +
+        '<div class="seg" id="introQmode">' +
+        '<button data-qmode="question" aria-selected="' + (S.scoreMode === "question") + '">질문별 (3문항 평균)</button>' +
+        '<button data-qmode="principle" aria-selected="' + (S.scoreMode === "principle") + '">원칙별 한 번에</button>' +
+        '</div><span class="sethint">질문 3개를 각각 매기면 &ldquo;왜 3점인지&rdquo;를 설명할 수 있습니다</span></div>'
+      : S.mode === "people"
+        ? '<div class="setrow"><span class="setlabel">응답자 수</span>' +
+          '<input class="cnt" id="introCount" type="number" min="1" max="60" step="1" value="' +
+          (S.people.length || S.peopleCount) + '" style="max-width:66px">' +
+          '<span class="sethint">시작할 때 이만큼 행을 만들어 둡니다 (나중에 더하거나 지울 수 있습니다)</span></div>'
+        : '<div class="setrow"><span class="setlabel">진행</span>' +
+          '<span class="sethint">원칙마다 1~5점 줄이 나오고, <b>+1</b> 버튼을 누르며 손든 사람을 세면 됩니다</span></div>';
+
+  $("#stepCard").innerHTML =
+    '<div class="stephd"><span class="stepno">?</span><div><h2>어떻게 조사할까요?</h2>' +
+    '<span class="en">먼저 점수 걷는 방법을 고르세요</span></div></div>' +
+    '<p class="steplead">고르고 나면 <b>1번 원칙부터 7번까지</b> 한 화면에 하나씩 나옵니다. ' +
+    '각 화면에서 진단 질문을 던지고 그 자리에서 점수를 찍으면 되고, ' +
+    '<b>차트는 7개를 다 묻고 난 마지막에</b> 열립니다.</p>' +
+    '<div class="pickgrid">' + MODE_CARDS.map(m =>
+      '<button class="pick" data-pick="' + m.id + '" aria-pressed="' + (S.mode === m.id) + '">' +
+      '<span class="pk"><i>' + m.no + "</i><b>" + m.title + "</b></span>" +
+      "<p>" + m.desc + '</p><span class="when">' + m.when + "</span></button>").join("") + "</div>" +
+    '<div class="pickextra">' + extra +
+    '<div class="setrow"><span class="setlabel">목표 수준</span>' +
+    '<div class="seg" id="introTarget">' +
+    [3, 3.5, 4, 4.5, 5].map(v =>
+      '<button data-tv="' + v + '" aria-selected="' +
+      (S.targetPreset !== "custom" && parseFloat(S.targetPreset) === v) + '">' + v.toFixed(1) +
+      (v === 3 ? " 정착" : v === 4 ? " 관리" : v === 5 ? " 선도" : "") + "</button>").join("") +
+    '</div><span class="sethint">7원칙이 어디까지 올라오면 되는지 — 차트에 점선으로 깔립니다</span></div>' +
+    "</div>" +
+    (scored ? '<div class="resume">이미 <b>' + scored + "개</b> 원칙에 점수가 들어 있습니다. " +
+      "방식을 바꿔도 각 방식의 점수는 따로 보관되니 지워지지 않습니다.</div>" : "") +
+    '<div class="startrow"><button class="btn primary btnbig" id="btnStart">1번 원칙부터 시작 →</button>' +
+    '<span class="navhint">진행 중에도 위 설정줄에서 방식을 바꿀 수 있습니다</span></div>';
+
+  $$("[data-pick]").forEach(b => b.addEventListener("click", () => {
+    S.mode = b.dataset.pick; renderIntro(); syncSegs(); save();
+  }));
+  $$("#introQmode button").forEach(b => b.addEventListener("click", () => {
+    S.scoreMode = b.dataset.qmode; renderIntro(); syncSegs(); save();
+  }));
+  $$("#introTarget button").forEach(b => b.addEventListener("click", () => {
+    S.targetPreset = b.dataset.tv;
+    S.targets = fill(parseFloat(b.dataset.tv));
+    $("#selTarget").value = S.targetPreset;
+    renderIntro(); renderResults(); save();
+  }));
+  const cnt = $("#introCount");
+  if (cnt) cnt.addEventListener("input", e => {
+    S.peopleCount = clamp(parseInt(e.target.value, 10) || 1, 1, 60); save();
+  });
+  $("#btnStart").addEventListener("click", startSurvey);
+}
+
+function startSurvey() {
+  if (S.mode === "people" && !S.people.length) {
+    for (let i = 0; i < S.peopleCount; i++) S.people.push({ name: "응답자 " + (i + 1), scores: fill(null) });
+  }
+  S.started = true;
+  S.step = 0;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* 방식을 다시 고르러 돌아간다 (점수는 그대로 남는다) */
+function backToIntro() {
+  S.started = false;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* 그 원칙을 다 물었는가 */
+function answered(id) {
+  const s = statsFor(id);
+  return s.avg != null;
+}
+
+/* ── 진행 막대 ─────────────────────────────────────── */
+function renderStepper() {
+  const done = IDS.map(answered);
+  $("#stepper").innerHTML = PRINCIPLES.map((p, i) =>
+    '<button class="sc' + (done[i] ? " done" : "") + '" data-step="' + i + '"' +
+    (S.step === i ? ' aria-current="true"' : "") + '><i>' + (done[i] ? "✓" : p.no) +
+    "</i><span>" + p.ko + "</span></button>"
+  ).join("") +
+    '<button class="sc res' + (S.step === RESULT_STEP ? '" aria-current="true' : "") +
+    '" data-step="' + RESULT_STEP + '"><i>★</i><span>결과</span></button>';
+
+  $$("#stepper .sc").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.step)));
+
+  const n = done.filter(Boolean).length;
+  $("#setupSummary").textContent =
+    "— " + MODE_NAME[S.mode] + (S.mode === "consensus" && S.scoreMode === "question" ? " · 질문별" : "") +
+    " · 목표 " + (S.targetPreset === "custom" ? "원칙별" : fmt(parseFloat(S.targetPreset))) +
+    " · " + n + "/" + N + " 완료";
+}
+
+/* ── 단계 본문 ─────────────────────────────────────── */
+function renderStep() {
+  const card = $("#stepCard");
+  $("#results").hidden = !S.started || S.step !== RESULT_STEP;
+  /* 시작 화면에서는 진행 막대와 설정줄을 감춘다 — 고를 것은 화면 안에 다 있다 */
+  $("#stepper").hidden = !S.started;
+  $("#setupBox").hidden = !S.started;
+  $("#navrow").innerHTML = "";
+
+  if (!S.started) { renderIntro(); return; }
+
+  if (S.step === RESULT_STEP) {
+    const done = IDS.filter(answered).length;
+    card.innerHTML =
+      '<div class="stephd"><span class="stepno">★</span><div><h2>진단 결과</h2>' +
+      '<span class="en">' + done + " / " + N + " 개 원칙 응답 · " + MODE_NAME[S.mode] + "</span></div></div>" +
+      '<p class="steplead">' + (done === N
+        ? "7개 원칙을 모두 물었습니다. 아래 차트에서 <b>가장 안으로 들어온 축</b>부터 짚어 주세요. 정확한 크기 비교는 그 아래 막대로 합니다."
+        : "아직 <b>" + (N - done) + "개</b> 원칙이 비어 있습니다. 위 진행 막대에서 번호를 눌러 마저 채우거나, 지금까지의 결과만 볼 수도 있습니다.") +
+      "</p>";
+    renderNav();
+    return;
+  }
+
+  const p = PRINCIPLES[S.step];
+  const s = Object.assign({ target: S.targets[p.id] }, statsFor(p.id));
+
+  let ask = "";
+  if (S.mode === "consensus" && S.scoreMode === "question") ask = askQuestions(p);
+  else if (S.mode === "consensus") ask = askPrinciple(p);
+  else if (S.mode === "tally") ask = askTally(p);
+  else ask = askPeople(p);
+
+  card.innerHTML =
+    '<div class="stephd"><span class="stepno">' + p.no + "</span>" +
+    "<div><h2>" + p.ko + '</h2><span class="en">' + p.en + "</span></div></div>" +
+    '<p class="steplead">' + p.lead + "</p>" +
+    '<div class="stepgrid"><div>' + ask + "</div>" +
+    '<div class="side">' +
+    '<h3>이 원칙의 점수</h3>' +
+    '<div class="scorebox"><div class="n">' + (s.avg == null ? "–" : s.avg.toFixed(1)) +
+    '<small> / 5.0</small></div>' +
+    '<div class="lv">' + (s.avg == null ? "아직 안 매김" : levelName(s.avg)) + "</div>" +
+    '<div class="sub">' + scoreNote(s) + "</div></div>" +
+    "<h3>1~5점 채점 기준</h3>" +
+    '<ul class="levels">' + LEVELS.map(l =>
+      "<li><b>" + l.n + "</b><span>" + l.name + "</span>" + l.desc + "</li>").join("") + "</ul>" +
+    "<h3>IATF 16949 에서는</h3>" +
+    '<div class="box">' + p.iatf + "</div>" +
+    "</div></div>";
+
+  wireStep(p);
+  renderNav();
+}
+
+function scoreNote(s) {
+  const bits = [];
+  if (s.avg != null) {
+    const gap = s.target - s.avg;
+    bits.push("목표 " + fmt(s.target) + (gap > 0.05 ? " · 갭 " + fmt(gap) : gap < -0.05 ? " · 목표 초과" : " · 목표 도달"));
+  } else bits.push("목표 " + fmt(s.target));
+  if (S.mode === "consensus" && S.scoreMode === "question")
+    bits.push("질문 " + (s.qn || 0) + "/3 응답" + (s.qn > 1 ? " · 최저 " + fmt(s.min) + " ~ 최고 " + fmt(s.max) : ""));
+  else if (s.n > 1) bits.push("응답 " + s.n + "명 · 최저 " + fmt(s.min) + " ~ 최고 " + fmt(s.max));
+  return bits.join("<br>");
+}
+
+/* 1~5 칩 한 줄 */
+function chipRow(attr, cur) {
+  return '<div class="chips" ' + attr + ">" + LEVELS.map(l =>
+    '<button class="chip' + (cur === l.n ? " on" : "") + '" data-v="' + l.n +
+    '" title="' + l.n + "점 " + l.name + " — " + l.desc + '">' + l.n +
+    "<small>" + l.name + "</small></button>").join("") +
+    '<button class="chip clear" data-v="0" title="점수 지우기">지우기</button></div>';
+}
+
+/* ── ① 합의 · 질문별 채점 ─────────────────────────── */
+function askQuestions(p) {
+  return '<div class="asklabel">이 세 가지를 하나씩 물어보고, 바로 점수를 찍으세요</div>' +
+    '<div class="qlist">' + p.checks.map((q, i) => {
+      const v = S.qscores[p.id][i];
+      return '<div class="qitem' + (v ? " answered" : "") + '">' +
+        '<div class="qtext"><b>' + (i + 1) + "</b><span>" + q + "</span></div>" +
+        chipRow('data-q="' + p.id + '" data-qi="' + i + '"', v) + "</div>";
+    }).join("") + "</div>";
+}
+
+/* ── ① 합의 · 원칙별 한 번에 ──────────────────────── */
+function askPrinciple(p) {
+  return '<div class="asklabel">아래 세 가지를 짚어 준 다음, 원칙 전체로 한 점수를 찍으세요</div>' +
+    '<ul class="checks">' + p.checks.map(c => "<li>" + c + "</li>").join("") + "</ul>" +
+    '<div class="qitem" style="margin-top:14px">' +
+    '<div class="qtext"><b>=</b><span>' + p.ko + " — 우리 회사는 몇 점입니까?</span></div>" +
+    chipRow('data-p="' + p.id + '"', S.consensus[p.id]) + "</div>";
+}
+
+/* ── ② 거수 집계 ──────────────────────────────────── */
+function askTally(p) {
+  const c = S.tally[p.id], st = statsFor(p.id);
+  const max = Math.max.apply(null, c.concat([1]));
+  return '<div class="asklabel">먼저 이 세 가지를 짚어 주세요</div>' +
+    '<ul class="checks">' + p.checks.map(q => "<li>" + q + "</li>").join("") + "</ul>" +
+    '<div class="asklabel" style="margin-top:16px">그리고 &ldquo;1점인 분?&rdquo; 부터 세어 인원수를 넣으세요</div>' +
+    '<div class="tallystep">' + LEVELS.map((l, i) =>
+      '<div class="tlrow"><span class="lv">' + l.n + "점<small>" + l.name + "</small></span>" +
+      '<span class="tlbar"><i style="width:' + (c[i] / max * 100).toFixed(1) + "%;background:" + ord(i) + '"></i></span>' +
+      '<input class="cnt" style="max-width:100%" type="number" min="0" max="999" step="1" value="' + c[i] +
+      '" data-tl="' + p.id + '" data-lv="' + i + '" aria-label="' + l.n + '점 인원수">' +
+      '<button class="plus" data-plus="' + p.id + '" data-lv="' + i + '" title="한 명 추가">+1</button></div>'
+    ).join("") + "</div>" +
+    '<div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">' +
+    '<span style="font-size:13px;color:var(--ink-2)">합계 <b id="tlN" style="color:var(--ink)">' + (st.n || 0) +
+    '</b>명 · 평균 <b id="tlAvg" style="color:var(--series);font-size:15px">' + fmt(st.avg) + "</b></span>" +
+    '<button class="btn" data-tlclear="' + p.id + '">이 원칙만 지우기</button>' +
+    '<span class="navhint">기권은 그냥 비워 두세요 — 원칙마다 합이 달라도 됩니다</span></div>';
+}
+
+/* ── ③ 응답자별 ───────────────────────────────────── */
+function askPeople(p) {
+  const st = statsFor(p.id);
+  return '<div class="asklabel">먼저 이 세 가지를 짚어 주세요</div>' +
+    '<ul class="checks">' + p.checks.map(q => "<li>" + q + "</li>").join("") + "</ul>" +
+    '<div class="asklabel" style="margin-top:16px">그리고 이 원칙에 대한 각자의 점수를 받으세요</div>' +
+    (S.people.length ? '<div class="pplstep">' + S.people.map((pp, r) =>
+      '<div class="pcard"><input class="nameinput" value="' + esc(pp.name) +
+      '" data-pname="' + r + '" aria-label="응답자 이름">' +
+      '<input class="cnt" type="number" min="1" max="5" step="0.5" value="' +
+      (pp.scores[p.id] == null ? "" : pp.scores[p.id]) + '" data-pv="' + r + '" data-pid="' + p.id +
+      '" aria-label="' + esc(pp.name) + " " + p.ko + '"></div>').join("") + "</div>"
+      : '<p style="color:var(--muted);font-size:13px;margin:0">아직 응답자가 없습니다. 아래에서 추가하세요.</p>') +
+    '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center">' +
+    '<button class="btn primary" id="pAdd">+ 응답자 추가</button>' +
+    '<button class="btn" id="pAdd5">+ 5명</button>' +
+    (S.people.length ? '<button class="btn danger" id="pClear">전체 삭제</button>' : "") +
+    '<span style="font-size:13px;color:var(--ink-2)">이 원칙 평균 <b id="pAvg" style="color:var(--series);font-size:15px">' +
+    fmt(st.avg) + '</b><span id="pN">' + (st.n ? " (" + st.n + "명)" : "") + "</span></span>" +
+    '<span class="navhint">이름은 한 번만 넣으면 모든 원칙에 따라다닙니다</span></div>';
+}
+
+/* ── 단계 안의 입력 연결 ──────────────────────────── */
+function wireStep(p) {
+  const card = $("#stepCard");
+
+  /* 질문별 / 원칙별 칩 */
+  $$(".chip", card).forEach(b => b.addEventListener("click", () => {
+    const box = b.parentElement, v = +b.dataset.v;
+    if (box.dataset.q != null) {
+      const i = +box.dataset.qi;
+      S.qscores[box.dataset.q][i] = v === 0 ? null : v;
+    } else if (box.dataset.p != null) {
+      S.consensus[box.dataset.p] = v === 0 ? null : v;
+    }
+    renderStep(); renderStepper(); renderResults(); save();
+  }));
+
+  /* 거수 */
+  $$("[data-tl]", card).forEach(el => {
+    el.addEventListener("input", e => {
+      const t = e.target;
+      S.tally[t.dataset.tl][+t.dataset.lv] = clamp(parseInt(t.value, 10) || 0, 0, 999);
+      refreshTallyStep(t.dataset.tl);
+    });
+    el.addEventListener("focus", e => e.target.select());
+  });
+  $$("[data-plus]", card).forEach(el => el.addEventListener("click", e => {
+    const t = e.currentTarget, id = t.dataset.plus, i = +t.dataset.lv;
+    S.tally[id][i] = clamp(S.tally[id][i] + 1, 0, 999);
+    renderStep(); renderStepper(); renderResults(); save();
+  }));
+  const tc = $("[data-tlclear]", card);
+  if (tc) tc.addEventListener("click", () => {
+    S.tally[tc.dataset.tlclear] = [0, 0, 0, 0, 0];
+    renderStep(); renderStepper(); renderResults(); save();
+  });
+
+  /* 응답자별 */
+  $$("[data-pv]", card).forEach(el => {
+    el.addEventListener("input", e => {
+      const t = e.target, raw = t.value.trim();
+      S.people[+t.dataset.pv].scores[t.dataset.pid] = raw === "" ? null : clamp(parseFloat(raw) || 1, 1, 5);
+      t.classList.toggle("has", raw !== "");
+      refreshPeopleStep(t.dataset.pid);
+    });
+    el.addEventListener("focus", e => e.target.select());
+  });
+  $$("[data-pname]", card).forEach(el => el.addEventListener("input", e => {
+    S.people[+e.target.dataset.pname].name = e.target.value; save();
+  }));
+  const add = $("#pAdd", card), add5 = $("#pAdd5", card), clr = $("#pClear", card);
+  if (add) add.addEventListener("click", () => addPerson(1));
+  if (add5) add5.addEventListener("click", () => addPerson(5));
+  if (clr) clr.addEventListener("click", () => {
+    if (confirm("응답자 " + S.people.length + "명을 모두 지울까요?")) {
+      S.people = []; renderStep(); renderStepper(); renderResults(); save();
+    }
+  });
+}
+
+/* 타이핑 중에는 단계를 통째로 다시 그리지 않는다 (커서가 날아간다).
+   오른쪽 큰 점수만 제자리에서 고쳐 준다 */
+function refreshScoreBox(id) {
+  const card = $("#stepCard"), st = Object.assign({ target: S.targets[id] }, statsFor(id));
+  const big = card.querySelector(".scorebox .n");
+  if (big) big.innerHTML = (st.avg == null ? "–" : st.avg.toFixed(1)) + "<small> / 5.0</small>";
+  const lv = card.querySelector(".scorebox .lv");
+  if (lv) lv.textContent = st.avg == null ? "아직 안 매김" : levelName(st.avg);
+  const note = card.querySelector(".scorebox .sub");
+  if (note) note.innerHTML = scoreNote(st);
+  return st;
+}
+
+/* 거수 집계 — 막대·합계·평균까지 같이 */
+function refreshTallyStep(id) {
+  const card = $("#stepCard"), c = S.tally[id];
+  const st = refreshScoreBox(id);
+  const max = Math.max.apply(null, c.concat([1]));
+  $$(".tlbar i", card).forEach((bar, i) => { bar.style.width = (c[i] / max * 100).toFixed(1) + "%"; });
+  const n = $("#tlN", card), a = $("#tlAvg", card);
+  if (n) n.textContent = st.n || 0;
+  if (a) a.textContent = fmt(st.avg);
+  renderStepper(); renderResults(); save();
+}
+
+/* 응답자별 — 그 원칙의 평균과 인원 */
+function refreshPeopleStep(id) {
+  const card = $("#stepCard"), st = refreshScoreBox(id);
+  const a = $("#pAvg", card), n = $("#pN", card);
+  if (a) a.textContent = fmt(st.avg);
+  if (n) n.textContent = st.n ? " (" + st.n + "명)" : "";
+  renderStepper(); renderResults(); save();
+}
+
+function addPerson(k) {
+  for (let i = 0; i < k; i++) S.people.push({ name: "응답자 " + (S.people.length + 1), scores: fill(null) });
+  renderStep(); renderStepper(); renderResults(); save();
+}
+
+/* ── 이동 버튼 ─────────────────────────────────────── */
+function renderNav() {
+  const last = S.step === RESULT_STEP;
+  const nextLabel = S.step === N - 1 ? "결과 보기 ★" : "다음 →";
+  $("#navrow").innerHTML =
+    (S.step > 0 ? '<button class="btn btnbig" id="navPrev">← 이전</button>' : "") +
+    '<span class="spacer"></span>' +
+    '<span class="navhint">' + (last ? "위 진행 막대에서 번호를 눌러 원칙으로 돌아갈 수 있습니다"
+      : "← → 방향키로도 넘어갑니다") + "</span>" +
+    (last ? "" : '<button class="btn primary btnbig" id="navNext">' + nextLabel + "</button>");
+  const pv = $("#navPrev"), nx = $("#navNext");
+  if (pv) pv.addEventListener("click", () => goStep(S.step - 1));
+  if (nx) nx.addEventListener("click", () => goStep(S.step + 1));
+}
+
+function goStep(i) {
+  S.step = clamp(i, 0, RESULT_STEP);
+  renderStep(); renderStepper(); renderResults(); save();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. 방사형 차트
+   ══════════════════════════════════════════════════════════════ */
+
+const RW = 620, RH = 540, CX = 310, CY = 252, RR = 176, LR = 206, ROW = 15;
+const ang = i => (-90 + i * 360 / N) * Math.PI / 180;
+function pt(i, v) {
+  const a = ang(i), k = RR * (clamp(v == null ? 0 : v, 0, 5) / 5);
+  return [CX + k * Math.cos(a), CY + k * Math.sin(a)];
+}
+const poly = vals => vals.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(",")).join(" ");
+
+let anim = { cur: IDS.map(() => 0), raf: 0, fallback: 0 };
+let refs = null;
+
+/* 지금 묻고 있는 원칙 (결과 단계에서는 없음) */
+const focusedId = () => S.step < N ? PRINCIPLES[S.step].id : null;
+
+function renderChart() {
+  const svg = $("#radar");
+  const st = allStats();
+  const target = st.map(s => s.avg == null ? 0 : s.avg);
+  const has = st.some(s => s.avg != null);
+  const C = {
+    grid: cssv("--grid"), axis: cssv("--axis"), muted: cssv("--muted"),
+    ink: cssv("--ink"), ink2: cssv("--ink-2"), series: cssv("--series"),
+    wash: cssv("--series-wash"), soft: cssv("--series-soft"), tgt: cssv("--target"),
+    surface: cssv("--surface")
+  };
+  const font = '"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif';
+
+  let g = "";
+
+  /* 눈금 고리 5개 (아주 옅게) */
+  for (let r = 1; r <= 5; r++) {
+    const p = IDS.map((_, i) => pt(i, r).map(n => n.toFixed(1)).join(",")).join(" ");
+    g += '<polygon points="' + p + '" fill="none" stroke="' + (r === 5 ? C.axis : C.grid) + '" stroke-width="1"/>';
+  }
+  /* 축선 + 축 라벨 */
+  st.forEach((s, i) => {
+    const [x, y] = pt(i, 5);
+    const on = focusedId() === s.p.id;
+    g += '<line x1="' + CX + '" y1="' + CY + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) +
+      '" stroke="' + (on ? C.axis : C.grid) + '" stroke-width="1"/>';
+
+    const a = ang(i), cs = Math.cos(a), sn = Math.sin(a);
+    const lx = CX + LR * cs, ly = CY + LR * sn;
+    const anchor = Math.abs(cs) < 0.2 ? "middle" : (cs > 0 ? "start" : "end");
+    const L = s.p.lines.length, totalH = (L + 1) * ROW;
+    const startY = sn < -0.3 ? (ly - totalH + 12) : (sn > 0.3 ? ly + 14 : ly - totalH / 2 + 12);
+
+    g += '<g class="axlabel" data-focus="' + s.p.id + '" style="cursor:pointer">';
+    /* 클릭 영역 */
+    g += '<rect x="' + (anchor === "start" ? lx - 4 : anchor === "end" ? lx - 86 : lx - 45) + '" y="' + (startY - 13) +
+      '" width="90" height="' + (totalH + 6) + '" fill="transparent"/>';
+    s.p.lines.forEach((ln, k) => {
+      g += '<text x="' + lx.toFixed(1) + '" y="' + (startY + k * ROW) + '" text-anchor="' + anchor +
+        '" font-family=\'' + font + '\' font-size="13.5" font-weight="' + (on ? 700 : 600) +
+        '" fill="' + (on ? C.ink : C.ink2) + '">' + ln + "</text>";
+    });
+    g += '<text x="' + lx.toFixed(1) + '" y="' + (startY + L * ROW + 2) + '" text-anchor="' + anchor +
+      '" font-family=\'' + font + '\' font-size="15" font-weight="700" fill="' + C.series +
+      '" class="rval" data-i="' + i + '">' + (s.avg == null ? "–" : s.avg.toFixed(1)) + "</text>";
+    g += "</g>";
+  });
+  if (has) {
+    /* 응답 범위(최저~최고) 밴드 — 최대 고리에서 최소 고리를 도려낸다 */
+    if (S.showRange && respondents() > 1) {
+      const hi = st.map(s => s.max == null ? 0 : s.max);
+      const lo = st.map(s => s.min == null ? 0 : s.min);
+      const path = "M" + poly(hi).replace(/ /g, "L") + "Z M" + poly(lo).replace(/ /g, "L") + "Z";
+      g += '<path id="rband" d="' + path + '" fill="' + C.soft + '" fill-opacity="0.28" fill-rule="evenodd" stroke="none"/>';
+    }
+    /* 목표선 — 계열이 아니라 기준선이므로 색 없이 점선으로 */
+    if (S.showTarget) {
+      g += '<polygon id="rtgt" points="' + poly(st.map(s => s.target)) + '" fill="none" stroke="' + C.tgt +
+        '" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>';
+    }
+    /* 현재 수준 — 처음부터 최종 값으로 그린다.
+       애니메이션은 덧입히는 것일 뿐이라, 프레임이 한 번도 안 돌아도 차트는 맞다. */
+    g += '<polygon id="rpoly" points="' + poly(target) + '" fill="' + C.wash + '" stroke="' + C.series +
+      '" stroke-width="2.5" stroke-linejoin="round"/>';
+    st.forEach((s, i) => {
+      const [x, y] = pt(i, target[i]);
+      g += '<circle class="rdot" data-i="' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
+        '" r="5" fill="' + C.series + '" stroke="' + C.surface + '" stroke-width="2"/>';
+    });
+    /* 마우스 잡이 (마크보다 큰 히트 영역) */
+    st.forEach((s, i) => {
+      const [x, y] = pt(i, target[i]);
+      g += '<circle class="hit" data-i="' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
+        '" r="19" fill="transparent" style="cursor:pointer"/>';
+    });
+  } else {
+    g += '<text x="' + CX + '" y="' + CY + '" text-anchor="middle" font-family=\'' + font +
+      '\' font-size="14" fill="' + C.muted + '">점수를 입력하면 차트가 그려집니다</text>';
+  }
+
+  /* 눈금 숫자는 맨 마지막에 — 데이터에 덮이지 않도록 배경색 테두리를 둘러 얹는다 */
+  for (let r = 1; r <= 5; r++) {
+    g += '<text x="' + (CX + 6) + '" y="' + (CY - RR * r / 5 + 4) + '" font-family=\'' + font +
+      '\' font-size="10.5" fill="' + C.muted + '" stroke="' + C.surface +
+      '" stroke-width="3" paint-order="stroke" pointer-events="none">' + r + "</text>";
+  }
+
+  svg.innerHTML = g;
+  refs = {
+    poly: $("#rpoly", svg),
+    dots: $$(".rdot", svg),
+    hits: $$(".hit", svg),
+    vals: $$(".rval", svg)
+  };
+  wireChart(svg, st);
+  animateTo(target);
+
+  /* 범례 */
+  const lg = [];
+  lg.push('<span><i style="border-color:' + C.series + '"></i>현재 수준</span>');
+  if (S.showTarget) lg.push('<span><i style="border-color:' + C.tgt + ';border-top-style:dashed"></i>목표 수준</span>');
+  if (S.showRange && respondents() > 1) lg.push('<span><span class="sw" style="background:' + C.soft + ';opacity:.45"></span>응답 범위(최저~최고)</span>');
+  $("#legend").innerHTML = lg.join("");
+
+  const n = respondents();
+  const scored = st.filter(x => x.avg != null).length;
+  $("#chartHint").textContent = (S.mode === "consensus"
+    ? (S.scoreMode === "question" ? "합의 점수 · 질문 3개 평균" : "합의 점수")
+    : (n ? n + "명 응답 기준 평균" : "아직 응답 없음")) +
+    (scored < N ? " · " + scored + "/" + N + " 원칙만 응답" : "");
+}
+
+/* anim.cur 값을 이미 그려진 도형에 입힌다 */
+function paintRadar() {
+  if (!refs || !refs.poly || !refs.poly.isConnected) return;
+  refs.poly.setAttribute("points", poly(anim.cur));
+  refs.dots.concat(refs.hits).forEach(c => {
+    const i = +c.dataset.i, p = pt(i, anim.cur[i]);
+    c.setAttribute("cx", p[0].toFixed(1)); c.setAttribute("cy", p[1].toFixed(1));
+  });
+}
+
+function animateTo(target) {
+  cancelAnimationFrame(anim.raf);
+  clearTimeout(anim.fallback);
+  const from = anim.cur.slice(), D = 420;
+  const same = from.every((v, i) => Math.abs(v - target[i]) < 0.005);
+  anim.cur = target.slice();
+  if (same || !refs || !refs.poly) return;
+
+  /* 시작점으로 되돌려 놓되, 화면이 그려지기 전이라 깜빡임은 없다 */
+  anim.cur = from;
+  paintRadar();
+  const t0 = performance.now();
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function step(now) {
+    const t = clamp((now - t0) / D, 0, 1);
+    anim.cur = from.map((v, i) => v + (target[i] - v) * ease(t));
+    paintRadar();
+    if (t < 1) anim.raf = requestAnimationFrame(step);
+    else clearTimeout(anim.fallback);
+  }
+  anim.raf = requestAnimationFrame(step);
+  /* 배경 탭·화면이 안 그려지는 창에서는 rAF 가 한 번도 안 돈다.
+     그런 경우에도 최종 값은 반드시 남도록 못을 박아 둔다. */
+  anim.fallback = setTimeout(() => {
+    cancelAnimationFrame(anim.raf);
+    anim.cur = target.slice();
+    paintRadar();
+  }, D + 260);
+}
+
+function wireChart(svg, st) {
+  const tip = $("#tip"), wrap = $("#chartwrap");
+  $$(".axlabel", svg).forEach(el => el.addEventListener("click", () => {
+    goStep(IDS.indexOf(el.dataset.focus));
+  }));
+  $$(".hit", svg).forEach(el => {
+    const i = +el.dataset.i, s = st[i];
+    el.addEventListener("mouseenter", () => {
+      const gap = s.avg == null ? null : s.target - s.avg;
+      let h = '<div class="hd">' + s.p.no + ". " + s.p.ko + "</div>" +
+        '<div class="kv"><span>현재</span><b>' + fmt(s.avg) + " / 5.0 · " + levelName(s.avg) + "</b></div>" +
+        '<div class="kv"><span>목표</span><b>' + fmt(s.target) + (gap == null ? "" : " (갭 " + (gap > 0 ? "+" : "") + fmt(gap) + ")") + "</b></div>";
+      if (s.qn > 1) h += '<div class="kv"><span>질문 ' + s.qn + "개</span><b>최저 " + fmt(s.min) + " · 최고 " + fmt(s.max) + " · 편차 " + fmt(s.sd, 2) + "</b></div>";
+      else if (s.n > 1) h += '<div class="kv"><span>응답 ' + s.n + "명</span><b>최저 " + fmt(s.min) + " · 최고 " + fmt(s.max) + " · 편차 " + fmt(s.sd, 2) + "</b></div>";
+      tip.innerHTML = h;
+      const ratio = svg.clientWidth / RW;
+      const [x, y] = pt(i, anim.cur[i]);
+      tip.style.left = (x * ratio) + "px";
+      tip.style.top = (y * ratio - 12) + "px";
+      tip.style.opacity = "1";
+    });
+    el.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+    el.addEventListener("click", () => goStep(i));
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. 요약 · 갭 막대 · 표 · 토론 포인트 · 원칙 상세
+   ══════════════════════════════════════════════════════════════ */
+
+function renderStats() {
+  const st = allStats(), done = st.filter(s => s.avg != null);
+  const avg = overallAvg();
+  const sorted = done.slice().sort((a, b) => a.avg - b.avg);
+  const low = sorted[0], high = sorted[sorted.length - 1];
+  const gaps = done.map(s => s.target - s.avg);
+  const gapAvg = gaps.length ? gaps.reduce((a, b) => a + b, 0) / gaps.length : null;
+  const n = respondents();
+
+  const cell = (k, v, d) => '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v +
+    '</div><div class="d">' + d + "</div></div>";
+
+  $("#stats").innerHTML = [
+    cell("종합 평균", fmt(avg) + ' <small>/ 5.0</small>', avg == null ? "–" : levelName(avg) + " 단계"),
+    cell("응답", (S.mode === "consensus" ? "합의" : n + '<small>명</small>'),
+      S.mode === "consensus" ? "강사 입력 1건" : (S.mode === "tally" ? "거수 집계" : "응답자별 입력")),
+    cell("가장 낮은 원칙", low ? fmt(low.avg) : "–", low ? low.p.ko : "–"),
+    cell("가장 높은 원칙", high ? fmt(high.avg) : "–", high ? high.p.ko : "–"),
+    cell("목표 대비 평균 갭", (gapAvg == null ? "–" : (gapAvg > 0 ? "−" : "+") + fmt(Math.abs(gapAvg))),
+      gapAvg == null ? "–" : (gapAvg > 0 ? "목표까지 남은 거리" : "목표를 넘어섬"))
+  ].join("");
+}
+
+function renderGaps() {
+  const st = allStats().filter(s => s.avg != null).sort((a, b) => a.avg - b.avg);
+  if (!st.length) { $("#gaps").innerHTML = '<p style="color:var(--muted);font-size:13px;margin:0">점수를 입력하면 표시됩니다.</p>'; return; }
+  $("#gaps").innerHTML = st.map(s => {
+    const gap = s.target - s.avg;
+    const pr = priority(gap);
+    return '<div class="grow">' +
+      '<span class="gl" title="' + s.p.ko + '">' + s.p.ko + "</span>" +
+      '<span class="gtrack"><span class="gbar" style="width:' + (s.avg / 5 * 100).toFixed(1) + '%"></span>' +
+      '<span class="gtick" style="left:calc(' + (s.target / 5 * 100).toFixed(1) + '% - 1px)" title="목표 ' + fmt(s.target) + '"></span></span>' +
+      '<span class="gv"><b>' + fmt(s.avg) + "</b> " +
+      (gap > 0.05 ? "· 갭 " + fmt(gap) : gap < -0.05 ? "· 초과" : "· 도달") +
+      " <span class=\"pill\" style=\"padding:1px 6px 1px 5px;font-size:10.5px\"><i class=\"dot-" + pr.key + '"></i>' + pr.label + "</span></span>" +
+      "</div>";
+  }).join("");
+}
+
+function renderTable() {
+  const st = allStats();
+  $("#dtbody").innerHTML = st.map(s => {
+    const gap = s.avg == null ? null : s.target - s.avg;
+    const pr = priority(gap);
+    return '<tr data-id="' + s.p.id + '" style="cursor:pointer">' +
+      '<td class="l"><b>' + s.p.no + ".</b> " + s.p.ko + "</td>" +
+      '<td class="big">' + fmt(s.avg) + "</td>" +
+      "<td>" + fmt(s.min) + "</td><td>" + fmt(s.max) + "</td>" +
+      "<td>" + (s.sd > 0 ? fmt(s.sd, 2) : "–") + "</td>" +
+      '<td><input class="cnt" style="max-width:56px" type="number" min="1" max="5" step="0.5" value="' +
+      s.target + '" data-tgt="' + s.p.id + '" aria-label="' + s.p.ko + ' 목표"></td>' +
+      "<td>" + (gap == null ? "–" : (gap > 0 ? "+" : "") + fmt(gap)) + "</td>" +
+      '<td class="l"><span class="pill"><i class="dot-' + pr.key + '"></i>' + pr.label + "</span></td></tr>";
+  }).join("");
+
+  const done = st.filter(s => s.avg != null);
+  const avg = overallAvg();
+  const tAvg = st.reduce((a, s) => a + s.target, 0) / st.length;
+  $("#dtfoot").innerHTML = done.length ? '<tr style="border-top:2px solid var(--axis)">' +
+    '<td class="l" style="font-weight:700">종합 평균</td>' +
+    '<td class="big">' + fmt(avg) + "</td><td></td><td></td><td></td>" +
+    '<td style="font-weight:600">' + fmt(tAvg) + "</td>" +
+    '<td style="font-weight:600">' + fmt(tAvg - avg) + '</td><td class="l" style="color:var(--muted)">' +
+    levelName(avg) + " 단계</td></tr>" : "";
+
+  $$("[data-tgt]").forEach(el => {
+    el.addEventListener("change", e => {
+      S.targets[e.target.dataset.tgt] = clamp(parseFloat(e.target.value) || 4, 1, 5);
+      S.targetPreset = "custom"; $("#selTarget").value = "custom";
+      renderResults(); renderStep(); save();
+    });
+    el.addEventListener("click", e => e.stopPropagation());
+  });
+  $$("#dtbody tr").forEach(tr => tr.addEventListener("click", () => goStep(IDS.indexOf(tr.dataset.id))));
+}
+
+function renderInsights() {
+  const st = allStats(), done = st.filter(s => s.avg != null);
+  const box = $("#insights");
+  if (!done.length) {
+    box.innerHTML = '<p style="color:var(--muted);font-size:13px;margin:0">점수를 입력하면 토론 질문이 만들어집니다.</p>';
+    return;
+  }
+  const card = (tone, h, p, q) => '<div class="inscard c-' + tone + '"><h3>' + h + "</h3><p>" + p + "</p>" +
+    (q ? '<p class="q">“' + q + "”</p>" : "") + "</div>";
+
+  const byScore = done.slice().sort((a, b) => a.avg - b.avg);
+  const low = byScore[0], high = byScore[byScore.length - 1];
+  const byGap = done.slice().sort((a, b) => (b.target - b.avg) - (a.target - a.avg));
+  const bySd = done.slice().sort((a, b) => b.sd - a.sd);
+  const avg = overallAvg();
+  const out = [];
+
+  out.push(card("", "전체 수준", "7원칙 종합 <b>" + fmt(avg) + "점</b> — <b>" + levelName(avg) +
+    "</b> 단계입니다. " + levelOf(avg).line,
+    "이 점수가 반년 전과 비교해 올라갔다고 느끼십니까, 그대로입니까?"));
+
+  out.push(card("critical", "가장 약한 고리", "<b>" + low.p.ko + "</b>" + jo(low.p.ko, "이/가") + " " + fmt(low.avg) +
+    "점으로 가장 낮습니다. 7원칙은 서로 맞물려 돌아가기 때문에, 가장 낮은 축이 나머지의 상한을 정합니다.",
+    low.p.checks[0]));
+
+  const top = byGap[0];
+  if (top.target - top.avg >= 0.5) {
+    out.push(card("warn", "목표까지 가장 먼 곳", "<b>" + top.p.ko + "</b>" + jo(top.p.ko, "은/는") + " 현재 " + fmt(top.avg) +
+      "점, 목표 " + fmt(top.target) + "점으로 <b>" + fmt(top.target - top.avg) +
+      "점</b> 차이가 납니다. 올해 개선 과제로 잡는다면 여기부터입니다.",
+      "이 원칙을 한 단계 올리려면 당장 무엇을 바꿔야 합니까?"));
+  }
+
+  if (respondents() > 1 && bySd[0].sd >= 0.5) {
+    const d = bySd[0];
+    out.push(card("warn", "의견이 가장 갈린 원칙", "<b>" + d.p.ko + "</b>의 편차가 " + fmt(d.sd, 2) +
+      "로 가장 큽니다(최저 " + fmt(d.min) + " ~ 최고 " + fmt(d.max) +
+      "). 같은 회사를 보는데 점수가 갈렸다는 건, 사실이 공유되지 않았거나 부서마다 경험이 다르다는 뜻입니다.",
+      "가장 낮게 주신 분과 가장 높게 주신 분, 각각 무엇을 보고 그렇게 주셨습니까?"));
+  }
+
+  out.push(card("good", "지킬 강점", "<b>" + high.p.ko + "</b>" + jo(high.p.ko, "이/가") + " " + fmt(high.avg) +
+    "점으로 가장 높습니다. 여기서 통한 방식을 약한 원칙에 옮겨 볼 수 있습니다.",
+    "이 원칙이 잘 되는 이유는 사람 덕분입니까, 시스템 덕분입니까?"));
+
+  box.innerHTML = out.join("");
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. 다시 그리기
+   ══════════════════════════════════════════════════════════════ */
+
+/* 화면 전체 (모드 전환·불러오기·초기화 때) */
+function renderAll() { renderStep(); renderStepper(); renderResults(); save(); }
+
+/* 결과 묶음 — 마지막 단계에서만 보이지만, 내용은 늘 최신으로 유지한다
+   (PNG 저장이나 인쇄를 중간에 눌러도 맞는 그림이 나오도록) */
+function renderResults() {
+  renderChart(); renderStats(); renderGaps(); renderTable(); renderInsights();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   8. 내보내기
+   ══════════════════════════════════════════════════════════════ */
+
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+};
+function download(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+
+function exportPng() {
+  const src = $("#radar");
+  const HEAD = 92, SC = 2;
+  const clone = src.cloneNode(true);
+  $$(".hit", clone).forEach(el => el.remove());
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", RW); clone.setAttribute("height", RH);
+  const str = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([str], { type: "image/svg+xml;charset=utf-8" }));
+
+  img.onload = () => {
+    const cv = document.createElement("canvas");
+    cv.width = RW * SC; cv.height = (RH + HEAD) * SC;
+    const x = cv.getContext("2d");
+    x.scale(SC, SC);
+    x.fillStyle = cssv("--surface"); x.fillRect(0, 0, RW, RH + HEAD);
+    /* 화면과 같은 네이비 머리띠 + 흰 로고 */
+    x.fillStyle = cssv("--nav"); x.fillRect(0, 0, RW, HEAD);
+
+    const F = '"Pretendard Variable",Pretendard,"Malgun Gothic","Segoe UI",sans-serif';
+    let textX = 28;
+    const logo = $("#dhLogo");
+    if (logo && logo.complete && logo.naturalWidth) {
+      const lh = 19, lw = lh * logo.naturalWidth / logo.naturalHeight;
+      x.drawImage(logo, 28, 16, lw, lh);
+      textX = 28 + lw + 14;
+      x.strokeStyle = "rgba(255,255,255,.22)"; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(textX - 7, 16); x.lineTo(textX - 7, 35); x.stroke();
+    }
+    x.fillStyle = "#8fa6f2"; x.font = "700 12px " + F;
+    x.fillText("ISO 9001 · 품질경영 7원칙 자가진단", textX, 30);
+    x.fillStyle = "#ffffff"; x.font = "700 21px " + F;
+    x.fillText(S.title || "품질경영 7원칙 자가진단", 28, 62);
+    x.fillStyle = cssv("--on-nav"); x.font = "12px " + F;
+    const n = respondents();
+    const meta = [S.org, today(), S.mode === "consensus" ? "합의 점수" : n + "명 응답",
+      "종합 " + fmt(overallAvg()) + "/5.0"].filter(Boolean).join("  ·  ");
+    x.fillText(meta, 28, 81);
+
+    x.drawImage(img, 0, HEAD, RW, RH);
+    URL.revokeObjectURL(url);
+    try {
+      cv.toBlob(b => download(b, "품질경영7원칙_진단_" + today() + ".png"), "image/png");
+    } catch (e) { alert("PNG 저장에 실패했습니다. 브라우저 인쇄(PDF로 저장)를 써 주세요."); }
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); alert("차트를 이미지로 바꾸지 못했습니다. 인쇄 기능을 써 주세요."); };
+  img.src = url;
+}
+
+function exportCsv() {
+  const st = allStats();
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const rows = [
+    ["제목", S.title], ["구분", S.org], ["일자", today()],
+    ["입력 방식", MODE_NAME[S.mode] +
+      (S.mode === "consensus" ? (S.scoreMode === "question" ? " · 질문별 채점(3문항 평균)" : " · 원칙별 채점") : "")],
+    ["응답 수", respondents()], [],
+    ["No", "원칙", "영문", "현재", "최저", "최고", "편차", "목표", "갭", "우선순위", "응답수"]
+  ];
+  st.forEach(s => {
+    const gap = s.avg == null ? null : s.target - s.avg;
+    rows.push([s.p.no, s.p.ko, s.p.en,
+      s.avg == null ? "" : s.avg.toFixed(2),
+      s.min == null ? "" : s.min, s.max == null ? "" : s.max,
+      s.sd > 0 ? s.sd.toFixed(2) : "", s.target,
+      gap == null ? "" : gap.toFixed(2), priority(gap).label, s.n]);
+  });
+  rows.push([]);
+  rows.push(["종합 평균", overallAvg() == null ? "" : overallAvg().toFixed(2)]);
+  if (S.mode === "consensus" && S.scoreMode === "question") {
+    rows.push([], ["질문별 원점수 (원칙 점수는 이 셋의 평균)"], ["원칙", "질문1", "질문2", "질문3"]);
+    PRINCIPLES.forEach(pp => rows.push([pp.ko].concat(S.qscores[pp.id].map(v => v == null ? "" : v))));
+  }
+  if (S.mode === "tally") {
+    rows.push([], ["거수 분포"], ["원칙", "1점", "2점", "3점", "4점", "5점"]);
+    PRINCIPLES.forEach(p => rows.push([p.ko].concat(S.tally[p.id])));
+  }
+  if (S.mode === "people") {
+    rows.push([], ["응답자별 원점수"], ["응답자"].concat(PRINCIPLES.map(p => p.ko)));
+    S.people.forEach(pp => rows.push([pp.name].concat(IDS.map(id => pp.scores[id] == null ? "" : pp.scores[id]))));
+  }
+  const csv = "﻿" + rows.map(r => r.map(q).join(",")).join("\r\n");
+  download(new Blob([csv], { type: "text/csv;charset=utf-8" }), "품질경영7원칙_진단_" + today() + ".csv");
+}
+
+function exportJson() {
+  download(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" }),
+    "품질경영7원칙_진단_" + today() + ".json");
+}
+
+function importJson(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const o = JSON.parse(fr.result);
+      if (!o || typeof o !== "object" || !(o.consensus || o.qscores)) throw new Error("형식이 다릅니다");
+      S = Object.assign(defaults(), o);
+      S.consensus = Object.assign(fill(null), S.consensus);
+      S.targets = Object.assign(fill(4), S.targets);
+      S.tally = Object.assign(fillTally(), S.tally);
+      S.qscores = Object.assign(fillQ(), S.qscores);
+      if (!Array.isArray(S.people)) S.people = [];
+      S.step = clamp(S.step | 0, 0, N);
+      if (typeof S.started !== "boolean") S.started = IDS.some(answered);
+      applyState();
+    } catch (e) {
+      alert("이 파일은 불러올 수 없습니다.\n이 대시보드의 [저장] 으로 만든 .json 파일인지 확인해 주세요.");
+    }
+  };
+  fr.readAsText(file);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   9. 화면 연결
+   ══════════════════════════════════════════════════════════════ */
+
+function applyState() {
+  document.documentElement.setAttribute("data-theme", S.theme === "dark" ? "dark" : "light");
+  $("#btnTheme").textContent = S.theme === "dark" ? "라이트" : "다크";
+  $("#fTitle").value = S.title;
+  $("#fOrg").value = S.org;
+  $("#chkRange").checked = !!S.showRange;
+  $("#chkTarget").checked = !!S.showTarget;
+  $("#selTarget").value = S.targetPreset;
+  syncSegs();
+  anim.cur = IDS.map(() => 0);
+  renderAll();
+}
+
+/* 설정 줄의 선택 표시 — 채점 단위는 합의 모드에서만 뜻이 있다 */
+function syncSegs() {
+  $$("#modeSeg button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === S.mode)));
+  $$("#qmodeSeg button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.qmode === S.scoreMode)));
+  $("#modeHint").textContent = MODE_HINT[S.mode];
+  $("#qmodeRow").style.display = S.mode === "consensus" ? "" : "none";
+  $("#tableHint").textContent = (S.mode === "consensus" && S.scoreMode === "question")
+    ? "최저·최고·편차는 질문 3개 사이의 값입니다 · 목표 칸은 직접 고칠 수 있습니다"
+    : "목표 칸을 직접 고쳐 원칙별 목표를 다르게 잡을 수 있습니다";
+}
+
+function wire() {
+  $("#fDate").textContent = " · " + today();
+
+  $$("#modeSeg button").forEach(b => b.addEventListener("click", () => {
+    S.mode = b.dataset.mode; syncSegs(); renderAll();
+  }));
+  $$("#qmodeSeg button").forEach(b => b.addEventListener("click", () => {
+    S.scoreMode = b.dataset.qmode; syncSegs(); renderAll();
+  }));
+
+  /* ← → 로 단계 이동 (입력칸에 커서가 있을 때는 건드리지 않는다) */
+  document.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target.tagName;
+    if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+    if (!S.started) return;
+    if (e.key === "ArrowRight") { goStep(S.step + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { goStep(S.step - 1); e.preventDefault(); }
+  });
+
+  $("#fTitle").addEventListener("input", e => { S.title = e.target.value; save(); });
+  $("#fOrg").addEventListener("input", e => { S.org = e.target.value; save(); });
+
+  $("#chkRange").addEventListener("change", e => { S.showRange = e.target.checked; renderResults(); save(); });
+  $("#chkTarget").addEventListener("change", e => { S.showTarget = e.target.checked; renderResults(); save(); });
+
+  $("#selTarget").addEventListener("change", e => {
+    S.targetPreset = e.target.value;
+    if (e.target.value !== "custom") S.targets = fill(parseFloat(e.target.value));
+    renderResults(); renderStep(); renderStepper(); save();
+  });
+
+  $("#btnTheme").addEventListener("click", () => {
+    S.theme = S.theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", S.theme);
+    $("#btnTheme").textContent = S.theme === "dark" ? "라이트" : "다크";
+    renderResults(); save();
+  });
+
+  $("#btnBackIntro").addEventListener("click", backToIntro);
+  $("#btnPresent").addEventListener("click", togglePresent);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("present")) togglePresent();
+  });
+
+  $("#btnPng").addEventListener("click", exportPng);
+  $("#btnCsv").addEventListener("click", exportCsv);
+  $("#btnSave").addEventListener("click", exportJson);
+  $("#btnLoad").addEventListener("click", () => $("#fileInput").click());
+  $("#fileInput").addEventListener("change", e => {
+    if (e.target.files && e.target.files[0]) importJson(e.target.files[0]);
+    e.target.value = "";
+  });
+  $("#btnPrint").addEventListener("click", () => window.print());
+  $("#btnReset").addEventListener("click", () => {
+    if (!confirm("입력한 점수와 응답자를 모두 지우고 처음 상태로 되돌릴까요?\n(저장해 두지 않았다면 복구할 수 없습니다)")) return;
+    const theme = S.theme;
+    S = defaults(); S.theme = theme;   /* started:false → 다시 방식 고르기부터 */
+    applyState();
+  });
+}
+
+function togglePresent() {
+  const on = document.body.classList.toggle("present");
+  $("#btnPresent").textContent = on ? "발표 모드 끄기 (Esc)" : "발표 모드";
+  requestAnimationFrame(renderChart);
+}
+
+restore();
+wire();
+applyState();
+</script>
+</body>
+</html>

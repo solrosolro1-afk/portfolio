@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 활용 | 강태현</title>
+<meta name="description" content="품질 업무에 필요한 프로그램 35개를 AI와 함께 직접 만든 과정과 확인한 결과. 불량 분석, 업무 자동화, 프로그램 개발, 교육">
+<meta property="og:title" content="AI 활용 | 강태현">
+<meta property="og:description" content="품질 업무에 필요한 프로그램 35개를 AI와 함께 직접 만든 과정과 확인한 결과. 불량 분석, 업무 자동화, 프로그램 개발, 교육">
+<meta property="og:image" content="https://solrosolro1-afk.github.io/portfolio/img/og.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfaff">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ai">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header id="hd">
+  <a class="brand" href="index.html"><b>강태현</b><span>품질 × AI × 강의</span></a>
+  <nav id="nav" aria-label="쪽 이동"><a href="index.html">품질 경력</a><a href="ai.html">AI 활용</a><a href="lecture.html">강의</a><a href="works.html">작품과 기록</a></nav>
+  <button type="button" class="pill dark print" data-print>인쇄<span class="xs">(직무기술서)</span></button>
+  <button type="button" id="menu" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="main">
+<!-- 1 첫 화면 -->
+<section id="ahome">
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap nx">
+    <div>
+      <p class="badge">17년 품질 경험으로 만드는 업무 도구</p>
+      <h1>현장 문제를<br><em>AI 도구로</em> 풉니다</h1>
+      <p class="lead">불량 기록을 분석하고, 업무 프로그램을 만들고, 배운 것을 가르칩니다. 필요한 도구는 AI와 함께 직접 만듭니다.</p>
+      <div class="act">
+        <a class="pill dark" href="#apps">만든 프로그램 보기</a>
+        <a class="pill line" href="#demo">직접 눌러 보기</a>
+      </div>
+    </div>
+    <div class="pile" aria-hidden="true"><img src="img/a_spc.webp" alt="" width="1200" height="750"><img src="img/a_rcheck.webp" alt="" width="1200" height="750"><img src="img/a_toolroom.webp" alt="" width="1200" height="750"></div>
+  </div>
+  <dl class="wrap k4" id="akpi"></dl>
+</section>
+<!-- 3 AI로 하는 일 -->
+<section id="ai">
+  <div class="wrap">
+    <h2>AI로 하는 일은 네 가지입니다</h2>
+    <div class="s4" id="skills"></div>
+  </div>
+</section>
+<!-- 4 스크롤 이야기 -->
+<section id="flow" class="story" aria-label="불량 기록이 도구가 되기까지">
+  <div class="stick">
+    <div class="big" id="fbig" aria-hidden="true"></div>
+    <canvas id="fcv" aria-hidden="true"></canvas>
+    <div id="flab" aria-hidden="true"></div>
+    <div class="wrap ftxt" id="ftxt"></div>
+    <div class="fnav" id="fnav" role="group" aria-label="장면 이동"></div>
+    <p class="fnote">이해를 돕는 그림이며 실제 회사 자료가 아닙니다.</p>
+    <a class="fskip" href="#demo">이야기 건너뛰기</a>
+  </div>
+  <div class="fstill wrap" id="fstill"></div>
+</section>
+<!-- 5 직접 눌러 보는 분석 -->
+<section id="demo">
+  <div class="wrap">
+    <h2>가상 공장의 불량을 직접 분석해 보십시오</h2>
+    <p class="sub">공정을 고르고 막대를 누르면 원인별 흐름과 조치 효과가 바로 바뀝니다. 이 화면의 공장 이름과 숫자는 모두 지어낸 것입니다.</p>
+    <div class="lab">
+      <div class="top"><b id="dname"></b><span class="fake">가상 자료</span><div id="dproc" role="group" aria-label="공정 고르기"></div></div>
+      <div class="kpi" id="dkpi"></div>
+      <div class="two">
+        <figure><figcaption id="dt1"></figcaption><div id="dbar"></div></figure>
+        <figure><figcaption id="dt2"></figcaption><div id="dtrend"></div></figure>
+      </div>
+      <div class="judge" id="djudge" aria-live="polite"></div>
+      <details><summary>표로 보기</summary><div class="tb" id="dtable" tabindex="0" role="region" aria-label="월별 불량 건수 표"></div></details>
+      <div id="tip" role="status"></div>
+    </div>
+  </div>
+</section>
+<!-- 6 대표 프로그램 -->
+<section id="apps">
+  <div class="wrap">
+    <h2>직접 만든 업무 프로그램</h2>
+    <p class="sub">화면은 모두 가상 자료로 찍었습니다.</p>
+  </div>
+  <div class="stage" id="stage" role="group" aria-roledescription="회전 진열" aria-label="대표 프로그램">
+    <div class="ring" id="ring"></div>
+    <div class="base" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="ctrl">
+    <button type="button" id="cp" aria-label="앞 프로그램"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+    <b id="cname"></b>
+    <button type="button" id="cstop" aria-label="자동 넘김 멈추기"></button>
+    <button type="button" id="cn" aria-label="다음 프로그램"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+  <div class="dots" id="cdots"></div>
+  <div class="wrap about" id="cinfo" aria-live="off"></div>
+  <div class="wrap hid"><p>회사 자료가 들어 있어 화면은 싣지 않은 프로그램</p><ul id="hidden"></ul></div>
+</section>
+<!-- 7 사례 -->
+<section id="cases">
+  <div class="wrap">
+    <h2>무엇이 불편했고, 무엇을 만들었고,<br>무엇을 확인했는가</h2>
+    <p class="sub">숫자는 만들면서 실제로 잰 값만 적었습니다. 줄어든 시간을 추정해서 넣지 않았습니다.</p>
+    <ol class="c6" id="case"></ol>
+  </div>
+</section>
+<!-- 8 일하는 방식 -->
+<section id="how">
+  <div class="wrap">
+    <h2>판단은 사람이, 반복은 AI가 맡습니다</h2>
+    <ol class="h3" id="hows"></ol>
+    <div class="safe"><div><h3>자료를 지키는 원칙</h3><ul id="safe"></ul></div><div><h3>쓰는 도구</h3><ul class="chip" id="tools"></ul></div></div>
+  </div>
+</section>
+<!-- 작품 미리보기 -->
+<section id="pick">
+  <div class="wrap">
+    <div class="head"><h2>강의에 쓰는 영상과 체험 도구</h2><a class="pill line" href="works.html">작품 21개 모두 보기</a></div>
+    <div class="g4" id="pgrid"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg id="hill" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap end">
+    <img src="img/me_casual.webp" width="764" height="900" alt="" loading="lazy">
+    <div>
+      <h2>필요한 도구를 직접 만들어<br>현장 문제를 풉니다</h2>
+      <p>만든 프로그램은 면접 자리에서 직접 켜서 보여 드릴 수 있습니다. <span id="mail">연락처는 이력서를 참고해 주십시오.</span></p>
+      <div class="act"><a class="pill white" href="index.html">품질 경력 보기</a><a class="pill white" href="lecture.html">강의 보기</a><button type="button" class="pill ghost" data-print>직무기술서 인쇄(A4 3장)</button></div>
+    </div>
+  </div>
+  <p class="foot wrap">이 페이지는 강태현 개인이 만든 것으로 회사의 공식 자료가 아닙니다. 화면 구성과 코드는 AI와 함께 만들었습니다. 2026년 12월</p>
+</footer>
+
+<dialog id="vw" aria-labelledby="vt">
+  <div class="vh"><div><b id="vt"></b><p id="vd"></p></div><button type="button" id="vf">전체 화면</button><button type="button" id="vx" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div id="vb"></div>
+</dialog>
+<section id="sheet" aria-hidden="true"></section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

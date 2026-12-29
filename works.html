@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작품과 기록 | 강태현</title>
+<meta name="description" content="강태현이 AI와 함께 만든 교육 영상, 체험 도구, 교육자료와 여섯 달 동안의 작업 기록 238건">
+<meta property="og:title" content="작품과 기록 | 강태현">
+<meta property="og:description" content="강태현이 AI와 함께 만든 교육 영상, 체험 도구, 교육자료와 여섯 달 동안의 작업 기록 238건">
+<meta property="og:image" content="https://solrosolro1-afk.github.io/portfolio/img/og.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfaff">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="works">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header id="hd">
+  <a class="brand" href="index.html"><b>강태현</b><span>품질 × AI × 강의</span></a>
+  <nav id="nav" aria-label="쪽 이동"><a href="index.html">품질 경력</a><a href="ai.html">AI 활용</a><a href="lecture.html">강의</a><a href="works.html">작품과 기록</a></nav>
+  <button type="button" class="pill dark print" data-print>인쇄<span class="xs">(직무기술서)</span></button>
+  <button type="button" id="menu" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="main">
+<!-- 10 교육 작품 -->
+<section id="works">
+  <div class="wrap">
+    <h1 class="t">영상, 체험 도구, 교육자료</h1>
+    <p class="sub">누르면 이 자리에서 바로 보거나 해 볼 수 있습니다.</p>
+    <div id="chips" role="group" aria-label="종류 고르기"></div>
+    <div id="grid"></div>
+    <button type="button" class="pill line" id="more"></button>
+  </div>
+</section>
+<!-- 11 작업 기록 -->
+<section id="log">
+  <div class="wrap">
+    <h2>여섯 달 동안 AI와 만든 결과물 238건</h2>
+    <p class="sub">2026년 7월 1일부터 12월 29일까지 완성한 것을 셌습니다. 같은 것을 고친 판은 하나로 셉니다.</p>
+    <div class="l2">
+      <figure><figcaption>월별 완성 건수 <small>막대를 누르면 그 달 목록이 나옵니다</small></figcaption><div id="bars"></div></figure>
+      <figure><figcaption>종류별 건수</figcaption><div id="kinds"></div></figure>
+    </div>
+    <div class="find"><label for="q">공개해도 되는 작업 목록</label><input id="q" type="search" placeholder="예: FMEA, 영상, 앱" autocomplete="off"><span id="cnt" aria-live="polite"></span></div>
+    <ul id="list" tabindex="0" aria-label="작업 목록"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg id="hill" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap end">
+    <img src="img/me_casual.webp" width="764" height="900" alt="" loading="lazy">
+    <div>
+      <h2>보신 것은 모두<br>직접 켜서 보여 드릴 수 있습니다</h2>
+      <p>회사 자료가 든 프로그램은 화면을 싣지 않았습니다. 면접 자리에서 설명해 드리겠습니다. <span id="mail">연락처는 이력서를 참고해 주십시오.</span></p>
+      <div class="act"><a class="pill white" href="index.html">품질 경력 보기</a><a class="pill white" href="ai.html">AI 활용 보기</a><button type="button" class="pill ghost" data-print>직무기술서 인쇄(A4 3장)</button></div>
+    </div>
+  </div>
+  <p class="foot wrap">이 페이지는 강태현 개인이 만든 것으로 회사의 공식 자료가 아닙니다. 화면 구성과 코드는 AI와 함께 만들었습니다. 2026년 12월</p>
+</footer>
+
+<dialog id="vw" aria-labelledby="vt">
+  <div class="vh"><div><b id="vt"></b><p id="vd"></p></div><button type="button" id="vf">전체 화면</button><button type="button" id="vx" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div id="vb"></div>
+</dialog>
+<section id="sheet" aria-hidden="true"></section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
