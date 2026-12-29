@@ -205,7 +205,7 @@ if ($("#firm")) {
   put("#dtab", [["all", "전체", DUTY.length], ...ABLE.map(a => [a.k, a.t, own(a.k)])].map(([k, t, n]) => `<button type="button" data-k="${k}">${esc(t)}<small>${n}</small></button>`).join(""));
   const boxes = () => $$("#dl2>li:not([hidden]) details");
   const sync = () => { const o = boxes().every(x => x.open); all.textContent = o ? "모두 접기" : "모두 펼치기"; all.setAttribute("aria-expanded", o); };
-  const only = k => { $$("#dtab button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k)); $$("#dl2>li").forEach(l => l.hidden = k !== "all" && !l.dataset.a.split(" ").includes(k)); sync(); };
+  const only = k => { $$("#dtab button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k)); $$("#dl2>li").forEach(l => l.hidden = k !== "all" && !l.dataset.a.split(" ").includes(k)); sync(); const t = $("#dtab"), b = $("[aria-pressed=true]", t); t.scrollLeft = b.offsetLeft - t.offsetLeft - 20; };
   $("#dtab").onclick = e => { const b = e.target.closest("button"); if (b) only(b.dataset.k); };
   all.onclick = () => { const o = !boxes().every(x => x.open); boxes().forEach(x => x.open = o); sync(); };
   $("#dl2").addEventListener("toggle", sync, true);
