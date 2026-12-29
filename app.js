@@ -419,4 +419,11 @@ const hd = $("#hd"), menu = $("#menu"), shut = () => { hd.classList.remove("open
 menu.onclick = () => menu.setAttribute("aria-expanded", hd.classList.toggle("open"));
 addEventListener("keydown", e => { if (e.key === "Escape") shut(); }); document.addEventListener("click", e => { if (!e.target.closest("#hd")) shut(); });
 $$("#nav a").forEach(a => { if (a.getAttribute("href") === document.body.dataset.page + ".html") { a.classList.add("at"); a.setAttribute("aria-current", "page"); } });
+
+/* 다른 쪽에서 #자리 주소로 들어오면 내용이 다 채워진 뒤 그 자리로 바로 옮긴다(그사이 직접 넘겼으면 그대로 둔다) */
+if (location.hash.length > 1) {
+  const at = document.getElementById(location.hash.slice(1)); let own = false; ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, () => own = true, { once: true, passive: true }));
+  const jump = () => { if (at && !own) at.scrollIntoView({ behavior: "instant" }); };
+  jump(); document.fonts.ready.then(jump); addEventListener("load", jump, { once: true });
+}
 }
